@@ -59,23 +59,6 @@ This might be a bug in kitty (or feature? I don't know). In kitty, you have to a
 
 So it inherits the default terminal font color. This causes the icon size issue, and this problem has only been observed in kitty. Therefore, please use a Yazi flavor with kitty.
 
-## How to troubleshoot terminal response timeout errors? {#trt}
-
-Yazi sends [`DA1`](https://vt100.net/docs/vt510-rm/DA1.html) and [`DSR`](https://vt100.net/docs/vt510-rm/DSR.html)-based requests at startup to detect and enable some modern terminal features. This error means the terminal didn't respond within the timeout, which can happen because:
-
-1. Your terminal is having performance issues and can't reply fast enough. You may check if it happens on other terminals to rule out a terminal-specific problem.
-2. You're using an older version of `st` that doesn't support DSR. Make sure your `st` or its fork has incorporated [this fix](https://git.suckless.org/st/commit/f17abd25b376c292f783062ecf821453eaa9cc4c.html).
-3. You're on a high-latency / slow SSH connection and the request timed out.
-
-If you don't see any weird behavior besides this error being printed, just ignore it.
-
-If you use tmux: tmux tends to interfere with communication between CLI apps and the terminal, to avoid the interference, Yazi has to implement a bunch of hacks, most of which work fine in most cases, if it doesn't work for you, please check:
-
-1. Is your tmux up-to-date?
-2. Have you [enabled passthrough for tmux](/docs/image-preview#tmux)?
-3. Have you bound `M-[` to tmux? `Alt+[` is `ESC [` which is the [CSI introducer](https://en.wikipedia.org/wiki/ANSI_escape_code#Control_Sequence_Introducer_commands), tmux might interpret terminal responses that include it as key events.
-4. Comment out all custom configurations _except_ [passthrough](/docs/image-preview#tmux) to see if your settings are causing the issue. If so, add them back piece by piece to find the culprit.
-
 ## Why is "orphan" set to false by default? {#why-orphan-false}
 
 `orphan=true` is an emergency exit; once specified, your task will not be managed by Yazi.
