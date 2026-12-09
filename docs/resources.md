@@ -206,6 +206,10 @@ Vim:
 
 - [Yazelix](https://github.com/luccahuguet/yazelix) - Adding a file tree to Helix & helix-friendly keybindings for Zellij
 
+## 🖥️ App integrations {#apps}
+
+- [dsh-yazi](https://github.com/zuosus/dsh-yazi) - Adds a Yazi tab to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), running yazi in a real PTY rooted at the session's workspace.
+
 ## 🐚 Shell plugins {#shell}
 
 - [yazi-prompt.sh](https://github.com/Sonico98/yazi-prompt.sh) - Display an indicator in your prompt when running inside a yazi subshell.
