@@ -173,6 +173,10 @@ Diagnostics:
 
 - [chronos.yazi](https://github.com/WhoSowSee/chronos.yazi) - Benchmark yazi startup plugin load time with summary or detailed per-plugin reports.
 
+- [pin-tabs.yazi](https://github.com/eluisjonathann/yazi-plugins/tree/main/pin-tabs.yazi) - FreeCommander-style persistent pinned tabs with accidental close protection and deterministic restore.
+- [proportional-jump.yazi](https://github.com/eluisjonathann/yazi-plugins/tree/main/proportional-jump.yazi) - Jump 33% up/down respecting folder/file boundaries.
+- [smart-create.yazi](https://github.com/eluisjonathann/yazi-plugins/tree/main/smart-create.yazi) - Centered create modal: creates a file if it has an extension, or a directory otherwise.
+
 ## 🚀 Preloaders {#preloaders}
 
 Images:
