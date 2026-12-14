@@ -115,28 +115,17 @@ desc = "Switch or create tab 2"
 
 You can subscribe to directory change events through the [`cd` event provided by DDS](/docs/dds#cd), and then do any action you want, such as setting different sorting methods for specific directories.
 
-The following code demonstrates making the `Downloads` directory to sort by modification time, while others are sorted alphabetically. Save these lines as `~/.config/yazi/plugins/folder-rules.yazi/main.lua`:
+The following code demonstrates sorting the `Downloads` directory by modification time, while others sort naturally. Add these lines to your `init.lua`:
 
 ```lua
-local function setup()
-	ps.sub("ind-sort", function(opt)
-		local cwd = cx.active.current.cwd
-		if cwd:ends_with("Downloads") then
-			opt.by, opt.reverse, opt.dir_first = "mtime", true, false
-		else
-			opt.by, opt.reverse, opt.dir_first = "natural", false, true
-		end
-		return opt
-	end)
-end
-
-return { setup = setup }
-```
-
-Then enable it in your `~/.config/yazi/init.lua`:
-
-```lua
-require("folder-rules"):setup()
+ps.sub("ind-sort-dir", function(opt)
+	if opt.url:ends_with("Downloads") then
+		opt.by, opt.reverse, opt.dir_first = "mtime", true, false
+	else
+		opt.by, opt.reverse, opt.dir_first = "natural", false, true
+	end
+	return opt
+end)
 ```
 
 Thanks to @tianze0926 for [sharing it](https://github.com/sxyazi/yazi/issues/623#issuecomment-2096270843).
