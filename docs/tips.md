@@ -163,6 +163,19 @@ on  = "<C-n>"
 run = "shell -- dragon -x -i -T %h"
 ```
 
+## Windows: Drag and drop via [`windrop`](https://github.com/Dking08/windrop) {#windows-drag-and-drop}
+
+Drag and drop workaround for Windows terminals.
+
+Original post: https://github.com/sxyazi/yazi/discussions/4537
+
+```toml
+[[mgr.prepend_keymap]]
+on   = "<A-d>"
+for  = "windows"
+run  = "shell -- windrop %s"
+```
+
 ## Set a wallpaper
 
 To set a wallpaper with the "Open with" menu (<kbd>O</kbd> key by default), add a `set-wallpaper` opener in your `yazi.toml` by choosing the appropriate command for your desktop environment:
