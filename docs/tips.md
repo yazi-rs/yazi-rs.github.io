@@ -153,28 +153,32 @@ preloaders = []
 previewers = []
 ```
 
-## Drag and drop via [`dragon`](https://github.com/mwh/dragon) {#drag-and-drop}
+## Drag and drop
 
-Original post: https://github.com/sxyazi/yazi/discussions/327
+Yazi has built-in support for [Drag and Drop](/docs/dnd), but if your terminal doesn't support it yet, you can use [`dragon`](https://github.com/mwh/dragon) or [`windrop`](https://github.com/Dking08/windrop) as a workaround:
+
+<Tabs>
+  <TabItem value="linux" label="Linux" default>
 
 ```toml
 [[mgr.prepend_keymap]]
 on  = "<C-n>"
+for = "linux"
 run = "shell -- dragon -x -i -T %h"
 ```
 
-## Windows: Drag and drop via [`windrop`](https://github.com/Dking08/windrop) {#windows-drag-and-drop}
-
-Drag and drop workaround for Windows terminals.
-
-Original post: https://github.com/sxyazi/yazi/discussions/4537
+  </TabItem>
+  <TabItem value="windows" label="Windows">
 
 ```toml
 [[mgr.prepend_keymap]]
-on   = "<A-d>"
-for  = "windows"
-run  = "shell -- windrop %s"
+on  = "<C-n>"
+for = "windows"
+run = "shell -- windrop %s"
 ```
+
+  </TabItem>
+</Tabs>
 
 ## Set a wallpaper
 

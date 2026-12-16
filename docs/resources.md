@@ -207,10 +207,6 @@ Vim:
 
 - [Yazelix](https://github.com/luccahuguet/yazelix) - Adding a file tree to Helix & helix-friendly keybindings for Zellij
 
-## 🖥️ App integrations {#apps}
-
-- [dsh-yazi](https://github.com/zuosus/dsh-yazi) - Adds a Yazi tab to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), running yazi in a real PTY rooted at the session's workspace.
-
 ## 🐚 Shell plugins {#shell}
 
 - [yazi-prompt.sh](https://github.com/Sonico98/yazi-prompt.sh) - Display an indicator in your prompt when running inside a yazi subshell.
@@ -222,6 +218,7 @@ Vim:
 - [icons-brew.yazi](https://github.com/lpnh/icons-brew.yazi) - Make a hot `theme.toml` for your Yazi icons with your favorite color palette.
 - [lsColorsToToml](https://github.com/Mellbourn/lsColorsToToml) - Generate the color rules for the `[filetype]` section in `theme.toml` based on your `$LS_COLORS`.
 - [osc7.yazi](https://github.com/coder0x6675/osc7.yazi) - Synchronize the terminal's working directory to Yazi.
+- [dsh-yazi](https://github.com/zuosus/dsh-yazi) - Adds a Yazi tab to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), running yazi in a real PTY rooted at the session's workspace.
 
 ## 💖 Add yours {#add-yours}
 
