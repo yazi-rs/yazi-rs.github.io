@@ -237,18 +237,18 @@ When the user presses <kbd>j</kbd> or <kbd>k</kbd> to switch between hovering fi
 
 | Key    | Description                                                                                                     |
 | ------ | --------------------------------------------------------------------------------------------------------------- |
-| `area` | [Rect](./layout.md#rect) of the available preview area.                                                |
+| `area` | [Rect](./layout.md#rect) of the available preview area.                                                         |
 | `args` | Arguments passed to the previewer.                                                                              |
-| `file` | [File](./types.md#file) to be previewed.                                                               |
+| `file` | [File](./types.md#file) to be previewed.                                                                        |
 | `skip` | Number of units to skip. The units depend on your previewer, such as lines for code and percentages for videos. |
 
 When the user presses <kbd>J</kbd> or <kbd>K</kbd> to scroll the preview of the file, `seek` is called, with:
 
-| Key     | Description                                                      |
-| ------- | ---------------------------------------------------------------- |
+| Key     | Description                                             |
+| ------- | ------------------------------------------------------- |
 | `file`  | [File](./types.md#file) being scrolled.                 |
 | `area`  | [Rect](./layout.md#rect) of the available preview area. |
-| `units` | Number of units to scroll.                                       |
+| `units` | Number of units to scroll.                              |
 
 The task of `peek` is to draw in the preview area based on the values of `file` and `skip`. This process is asynchronous.
 
@@ -273,12 +273,12 @@ return M
 
 It receives a `job` parameter, which is a table:
 
-| Key    | Description                                                      |
-| ------ | ---------------------------------------------------------------- |
+| Key    | Description                                             |
+| ------ | ------------------------------------------------------- |
 | `area` | [Rect](./layout.md#rect) of the available preview area. |
-| `args` | Arguments passed to the preloader.                               |
+| `args` | Arguments passed to the preloader.                      |
 | `file` | [File](./types.md#file) to be preloaded.                |
-| `skip` | Always `0`                                                       |
+| `skip` | Always `0`                                              |
 
 And returns a `(complete, err)`:
 
@@ -296,14 +296,16 @@ Yazi will automatically invoke the `preload` concurrently for each file that mat
 
 ## Sendable value {#sendable}
 
-Yazi's plugin can run concurrently on multiple threads. For better performance, only the following types of combinations can be used for inter-thread data exchange:
+Plugins can pass these values between threads:
 
 - Nil
 - Boolean
 - Number
 - String
 - [Url](./types.md#url)
-- Table and nested tables, with the above types as values
+- [Path](./types.md#path)
+- `Id`
+- Tables and nested tables, with the above types as values
 
 ## Ownership transfer {#ownership}
 
@@ -312,8 +314,9 @@ Yazi's plugin system inherits [Rust's ownership and lifetime](https://doc.rust-l
 All [userdata](https://www.lua.org/pil/28.1.html) are native Rust types that have their own ownership to ensure safe and efficient transfers across different threads, avoiding any memory reallocation overhead. Specifically:
 
 - [Url](./types.md#url)
+- [Path](./types.md#path)
 
-Passing these userdata to a cross-thread function like [`ya.emit()`](./utils.md#ya.emit) transfers ownership. After transfer, the original userdata is no longer available, for example:
+For example, after passing a URL to [`ya.emit()`](./utils.md#ya.emit), you can no longer use the original userdata:
 
 ```lua
 local target = Url("/tmp")

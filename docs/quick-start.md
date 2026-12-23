@@ -245,6 +245,7 @@ To interact with selected files/directories use any of the actions below.
 | <kbd>d</kbd>                        | Trash selected files                                                    |
 | <kbd>D</kbd>                        | Permanently delete selected files                                       |
 | <kbd>a</kbd>                        | Create file (ends with `/` for directories)                             |
+| <kbd>A</kbd>                        | Create files or directories in bulk                                     |
 | <kbd>r</kbd>                        | Rename selected file(s)                                                 |
 | <kbd>.</kbd>                        | Toggle hidden file visibility                                           |
 
@@ -292,7 +293,8 @@ _Observation: <kbd>c</kbd> ⇒ <kbd>d</kbd> indicates pressing the <kbd>c</kbd> 
 | ------------------------------ | ------------------------------------------------------------------------------ |
 | <kbd>s</kbd>                   | Search files by name using [fd](https://github.com/sharkdp/fd)                 |
 | <kbd>S</kbd>                   | Search files by content using [ripgrep](https://github.com/BurntSushi/ripgrep) |
-| <kbd>Ctrl</kbd> + <kbd>s</kbd> | Cancel ongoing search                                                          |
+
+Press <kbd>Esc</kbd> to leave search results.
 
 ### Sorting
 

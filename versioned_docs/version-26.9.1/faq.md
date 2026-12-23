@@ -41,15 +41,13 @@ So, please [use a Yazi flavor](https://github.com/yazi-rs/flavors) that matches 
 
 ## Why can't "Open" and "Enter" be a single action? {#why-separate-open-enter}
 
-The decision to separate `enter` and `open` actions was intentional.
+`enter` and `open` stay separate so you can choose between browsing something in Yazi and opening it in another program.
 
-In the future, Yazi will support "archives as directories", allowing direct operations on the files inside.
+For example, you can `open` an archive as a file in another program, or `enter` it as a directory to manage the files inside.
 
-An archive is a file, so it's "openable", but it's also "enterable" as a directory, allowing users to choose the action they want to take.
+Likewise, you can `enter` a directory in Yazi or `open` it in VS Code or your desktop file manager.
 
-This is also true for an actual directory: it can be entered in Yazi or opened in programs like VS Code or desktop file managers.
-
-If you truly don't need to distinguish between them, use this [smart-enter tip](./tips.md#smart-enter).
+If you want one key that enters directories and opens files, use [smart enter](./tips.md#smart-enter).
 
 ## Why do my icons shrink in [kitty](https://sw.kovidgoyal.net/kitty/), and enlarge when scrolling? {#why-icons-shrink}
 

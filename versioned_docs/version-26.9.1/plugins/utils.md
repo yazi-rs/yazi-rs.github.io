@@ -936,7 +936,7 @@ ps.unsub("my-message")
 
 | In/Out | Type      | Note                                                                  |
 | ------ | --------- | --------------------------------------------------------------------- |
-| `kind` | `string`  | Alphanumeric with dashes, cannot be [built-in kinds](../dds.md#kinds) |
+| `kind` | `string`  | Same as `sub()` |
 | Return | `unknown` | -                                                                     |
 
 ### `unsub_remote(kind)` {#ps.unsub_remote}

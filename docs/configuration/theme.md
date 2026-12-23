@@ -195,9 +195,9 @@ Border style.
 
 ### `syntect_theme` {#mgr.syntect_theme}
 
-Code preview highlighting themes, which are paths to `.tmTheme` files. You can find them on GitHub [using "tmTheme" as a keyword](https://github.com/search?q=tmTheme&type=repositories)
+Path to a `.tmTheme` file for highlighting code previews, for example `"~/Downloads/Dracula.tmTheme"`. You can find themes by [searching GitHub for tmTheme](https://github.com/search?q=tmTheme&type=repositories).
 
-For example, `"~/Downloads/Dracula.tmTheme"`, not available after using a flavor, as flavors always use their own tmTheme files `tmtheme.xml`.
+When a flavor is active, Yazi uses that flavor's `tmtheme.xml` instead.
 
 |      |          |
 | ---- | -------- |
@@ -854,7 +854,9 @@ exts = [
 
 Each icon rule contains the following properties:
 
-- `name` (globs, dirs, files, exts), or `if` (conds): the rule itself, which is a string
+- `url` (globs): Glob pattern for the file URL.
+- `name` (dirs, files, exts): filename or directory name to match.
+- `if` (conds): Condition to match.
 - `text`: icon text, which is a string
 - `fg`: icon color, which is a [Color](./theme.md#types.color)
 

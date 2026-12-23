@@ -151,14 +151,15 @@ Returns the number of selected [File](./types.md#file)s.
 | `self` | `Self`    |
 | Return | `integer` |
 
-### `__pairs(self)` {#tab-selected.\_\_pairs}
+### `__index(self, idx)` {#tab-selected.\_\_index}
 
-Iterate over the selected [File](./types.md#file)s.
+Access each selected [`File`](./types.md#file) by index.
 
-| In/Out | Type                                  |
-| ------ | ------------------------------------- |
-| `self` | `Self`                                |
-| Return | `fun(t: self, k: any): integer, File` |
+| In/Out | Type                      |
+| ------ | ------------------------- |
+| `self` | `Self`                    |
+| `idx`  | `integer`                 |
+| Return | [`File?`](./types.md#file) |
 
 ## tab::Preview {#tab-preview}
 
@@ -299,15 +300,6 @@ For instance, if `CWD` is `/foo`, and the file is `/foo/bar/baz`, then the prefi
 | ------ | --------- |
 | `self` | `Self`    |
 | Return | `string?` |
-
-### `icon(self)` {#fs-file.icon}
-
-Icon of the file, or `nil` if no [`[icon]`](../configuration/theme.md#icon) rules match.
-
-| In/Out | Type    |
-| ------ | ------- |
-| `self` | `Self`  |
-| Return | `Icon?` |
 
 ### `style(self)` {#fs-file.style}
 
@@ -472,11 +464,12 @@ Returns the number of yanked files.
 | `self` | `Self`    |
 | Return | `integer` |
 
-### `__pairs(self)` {#mgr-yanked.\_\_pairs}
+### `__index(self, idx)` {#mgr-yanked.\_\_index}
 
-Iterate over the yanked [File](./types.md#file)s.
+Access each yanked [`File`](./types.md#file) by index.
 
-| In/Out | Type                                  |
-| ------ | ------------------------------------- |
-| `self` | `Self`                                |
-| Return | `fun(t: self, k: any): integer, File` |
+| In/Out | Type                      |
+| ------ | ------------------------- |
+| `self` | `Self`                    |
+| `idx`  | `integer`                 |
+| Return | [`File?`](./types.md#file) |

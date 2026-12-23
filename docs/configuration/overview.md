@@ -38,7 +38,7 @@ Yazi has already preset these default configurations in the release, so you don'
 
 ## Configuration mixing {#mixing}
 
-The options from your configuration file will be used to override the default. However, for key bindings, if you don't want to override the default directly:
+Your settings override the defaults. To replace the default keybindings for a section, use `keymap`:
 
 ```toml
 # keymap.toml

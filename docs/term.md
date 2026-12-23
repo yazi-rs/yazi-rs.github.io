@@ -24,7 +24,7 @@ Yazi adopts a layered architectural design, with each layer having clear respons
 ## Filesystem {#filesystem}
 
 - `url`: Uniform resource locator of a file.
-- `cha`: Metadata of a file.
+- `stat`: [Metadata](./plugins/types.md#stat) of a file.
 
 ## Layout System
 

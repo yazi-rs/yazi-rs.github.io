@@ -587,79 +587,108 @@ local access = fs.access()
 | Return    | `Access`           |
 | Available | Async context only |
 
-### `create(type, url)` {#fs.create}
+### `create_dir(url)` {#fs.create_dir}
 
-Create directories at the given filesystem `url`:
-
-```lua
-local ok, err = fs.create("dir_all", Url("/tmp/test/nest/nested"))
-```
-
-Where `type` can be one of the following:
-
-- `"dir"`: Creates a new, empty directory.
-- `"dir_all"`: Recursively create a directory and all of its parents if they are missing.
-
-Returns `(ok, err)`:
-
-- `ok`: Whether the operation succeeds, which is a `boolean`.
-- `err`: [`Error`][error] of the failure.
-
-| In/Out    | Type                               |
-| --------- | ---------------------------------- |
-| `type`    | `string` \| `"dir"` \| `"dir_all"` |
-| `url`     | `Url`                              |
-| Return    | `boolean, Error?`                  |
-| Available | Async context only                 |
-
-### `remove(type, url)` {#fs.remove}
-
-Remove file(s) at the `url` of the filesystem:
+Creates a new, empty directory.
 
 ```lua
-local ok, err = fs.remove("file", Url("/tmp/test.txt"))
+local ok, err = fs.create_dir(url)
 ```
 
-Where `type` can be one of the following:
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `boolean, Error?`  |
+| Available | Async context only |
 
-- `"file"`: Removes a file from the filesystem.
-- `"dir"`: Removes an existing, empty directory.
-- `"dir_all"`: Removes a directory at this url, after removing all its contents. Use carefully!
-- `"dir_clean"`: Remove all empty directories under it, and if the directory itself is empty afterward, remove it as well.
+### `create_dir_all(url)` {#fs.create_dir_all}
 
-Returns `(ok, err)`:
-
-- `ok`: Whether the operation succeeds, which is a `boolean`.
-- `err`: [`Error`][error] of the failure.
-
-| In/Out    | Type                                                            |
-| --------- | --------------------------------------------------------------- |
-| `type`    | `string` \| `"file"` \| `"dir"` \| `"dir_all"` \| `"dir_clean"` |
-| `url`     | `Url`                                                           |
-| Return    | `boolean, Error?`                                               |
-| Available | Async context only                                              |
-
-### `read_dir(url, options)` {#fs.read_dir}
-
-Reads the directory contents of `url`:
+Recursively create a directory and all of its parents if they are missing.
 
 ```lua
-local files, err = fs.read_dir(url, {
-	-- If set, include only entries that match this glob pattern.
-	glob = nil,
-	-- Maximum number of files to read, defaults to unlimited.
-	limit = 10,
-	-- Try to read full metadata for each entry, including symlink target information. Defaults to `false`.
-	resolve = false,
-})
+local ok, err = fs.create_dir_all(url)
 ```
 
-| In/Out    | Type                                                    |
-| --------- | ------------------------------------------------------- |
-| `url`     | `Url`                                                   |
-| `options` | `{ glob: string?, limit: integer?, resolve: boolean? }` |
-| Return    | `File[]?, Error?`                                       |
-| Available | Async context only                                      |
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `boolean, Error?`  |
+| Available | Async context only |
+
+### `remove_file(url)` {#fs.remove_file}
+
+Remove a file.
+
+```lua
+local ok, err = fs.remove_file(url)
+```
+
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `boolean, Error?`  |
+| Available | Async context only |
+
+### `remove_dir(url)` {#fs.remove_dir}
+
+Remove an existing, empty directory.
+
+```lua
+local ok, err = fs.remove_dir(url)
+```
+
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `boolean, Error?`  |
+| Available | Async context only |
+
+### `remove_dir_all(url)` {#fs.remove_dir_all}
+
+Remove a directory at this `url`, after removing all its contents. Use carefully!
+
+```lua
+local ok, err = fs.remove_dir_all(url)
+```
+
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `boolean, Error?`  |
+| Available | Async context only |
+
+### `prune_dir(url)` {#fs.prune_dir}
+
+Remove empty directories under `url`, including `url` itself if it ends up empty.
+
+```lua
+local ok, err = fs.prune_dir(url)
+```
+
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `boolean, Error?`  |
+| Available | Async context only |
+
+### `read_dir(url)` {#fs.read_dir}
+
+Open a directory for iteration. Each entry has `name` and `url` properties. Use `entry:file()` to read a [`File`](./types.md#file), or `entry:lstat()` to read its [`Stat`][stat] without following symbolic links.
+
+When opening fails, the second result is an [`Error`][error]. An error during iteration is passed to the loop as its second value.
+
+```lua
+for entry, err in assert(fs.read_dir(url)) do
+	assert(entry, err)
+	ya.dbg(entry.name)
+end
+```
+
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `ReadDir?, Error?` |
+| Available | Async context only |
 
 ### `copy(from, to)` {#fs.copy}
 
@@ -724,39 +753,29 @@ Move a file to another URL, including across filesystems. The first return value
 | Return    | `integer?, Error?` |
 | Available | Async context only |
 
-### `unique(type, url)` {#fs.unique}
+### `unique_dir(url)` {#fs.unique_dir}
 
-Create a file or a directory with the unique name from the given `url` to ensure it's unique in the filesystem:
+Create a directory at the requested [`Url`][url], or choose an unused name if that URL is taken. Returns the URL of the directory created.
 
 ```lua
-local url, err = fs.unique("file", Url("/tmp/test.txt"))
+local url, err = fs.unique_dir(url)
 ```
 
-Where `type` can be one of the following:
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `Url?, Error?`     |
+| Available | Async context only |
 
-- `"file"`: Creates a file with the unique name.
-- `"dir"`: Creates a directory with the unique name.
+### `unique_file(url)` {#fs.unique_file}
 
-If the file already exists, it will append `_n` to the filename, where `n` is a number, and keep incrementing until the first available name is found.
+Create a file at the requested [`Url`][url], or choose an unused name if that URL is taken. Returns the open [`Fd`](#fd) of the file created.
 
-Returns `(url, err)`:
+```lua
+local fd, err = fs.unique_file(url)
+```
 
-- `url`: The [`Url`][url] with the unique filename.
-- `err`: [`Error`][error] of the failure.
-
-| In/Out    | Type                |
-| --------- | ------------------- |
-| `type`    | `"file"` \| `"dir"` |
-| `url`     | `Url`               |
-| Return    | `Url?, Error?`      |
-| Available | Async context only  |
-
-Under the hood:
-
-- if `type` is `"file"`, it uses `fs.access():write(true):create_new(true)` to create a new file
-- if `type` is `"dir"`, it uses `fs.create("dir", ..)` to create a new directory
-
-so you're able to implement your own custom `fs.unique()` in Lua for some more advanced use cases, for example:
+To use your own naming scheme, call `fs.create_file_new()` and try another name if the file already exists. This example adds `-1`, `-2`, and so on before the extension:
 
 ```lua
 local function my_unique(url)
@@ -764,8 +783,8 @@ local function my_unique(url)
 	assert(parent, "url must have a parent")
 
 	for i = 1, math.maxinteger do
-		local ok, err = fs.access():write(true):create_new(true):open(url)
-		if ok then
+		local fd <close>, err = fs.create_file_new(url)
+		if fd then
 			return url
 		elseif err.kind ~= "AlreadyExists" then
 			return nil, err
@@ -775,9 +794,16 @@ local function my_unique(url)
 	return nil, Err("failed to create a unique file")
 end
 
+-- If neither file exists yet:
 ya.dbg(my_unique(Url("/tmp/test.jpg")))  -- /tmp/test.jpg
 ya.dbg(my_unique(Url("/tmp/test.jpg")))  -- /tmp/test-1.jpg
 ```
+
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `url`     | `Url`              |
+| Return    | `Fd?, Error?`      |
+| Available | Async context only |
 
 ## ui {#ui}
 
@@ -917,10 +943,10 @@ Unsubscribe from local messages of this `kind`:
 ps.unsub("my-message")
 ```
 
-| In/Out | Type      | Note                                                                  |
-| ------ | --------- | --------------------------------------------------------------------- |
-| `kind` | `string`  | Alphanumeric with dashes, cannot be [built-in kinds](../dds.md#kinds) |
-| Return | `unknown` | -                                                                     |
+| In/Out | Type      | Note            |
+| ------ | --------- | --------------- |
+| `kind` | `string`  | Same as `sub()` |
+| Return | `unknown` | -               |
 
 ### `unsub_remote(kind)` {#ps.unsub_remote}
 

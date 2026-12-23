@@ -20,7 +20,7 @@ It deeply integrates with a publish-subscribe model based on the Lua API.
 
 ## Usage {#usage}
 
-The DDS has three usage:
+Use DDS in four ways:
 
 - [Plugin API](./plugins/utils.md#ps): Using Lua-based publish-subscribe model as the message carrier.
 - [`ya pub` and `ya pub-to`](#ya-pub): Using [`ya` CLI tool](./cli.md) as the message carrier.
@@ -139,22 +139,7 @@ This provides the ability to report Yazi's internal events in real-time, which i
 
 ### `cd` - change directory {#cd}
 
-`sub()` callback body:
-
-```lua
-{
-	tab = 0
-}
-```
-
-`sub_remote()` callback body:
-
-```lua
-{
-	tab = 0,
-	url = Url("/root/Downloads")
-}
-```
+The `sub()` and `sub_remote()` callbacks receive the tab ID in `tab`. The `sub_remote()` callback also receives the new directory [`Url`](./plugins/types.md#url) in `url`.
 
 `--local-events` stdout payload:
 
@@ -170,22 +155,7 @@ cd,0,100,{"tab":0,"url":"/root/Downloads"}
 
 ### `hover` - hover over a file {#hover}
 
-`sub()` callback body:
-
-```lua
-{
-	tab = 0
-}
-```
-
-`sub_remote()` callback body:
-
-```lua
-{
-	tab = 0,
-	url = Url("/root/foo.txt")
-}
-```
+The `sub()` and `sub_remote()` callbacks receive the tab ID in `tab`. The `sub_remote()` callback also receives the hovered [`Url`](./plugins/types.md#url) in `url`, if there is one.
 
 `--local-events` stdout payload:
 
@@ -201,15 +171,11 @@ hover,0,200,{"tab":0,"url":"/root/foo.txt"}
 
 ### `rename` - rename a file {#rename}
 
-`sub()` / `sub_remote()` callback body:
+The `sub()` and `sub_remote()` callbacks receive the same fields:
 
-```lua
-{
-  tab = 0,
-  from = Url("/root/foo.txt"),
-  to = Url("/root/bar.txt"),
-}
-```
+- `tab`: Tab ID.
+- `from`: Original URL.
+- `to`: New URL.
 
 `--local-events` stdout payload:
 
@@ -225,10 +191,9 @@ rename,0,1711957878076791,{"tab":0,"from":"/root/foo.txt","to":"/root/bar.txt"}
 
 ### `bulk-rename` - bulk rename files {#bulk}
 
-`sub()` / `sub_remote()` callback body:
+The `sub()` and `sub_remote()` callbacks receive a table mapping each original [`Url`](./plugins/types.md#url) to its new [`Url`](./plugins/types.md#url). Use `pairs(body)` to iterate over the renames:
 
 ```lua
--- The body is a table keyed by the old Url, with the new Url as its value.
 for from, to in pairs(body) do
 	ya.dbg(from, to)
 end
@@ -283,27 +248,7 @@ Iterator {
 
 ### `move` - move files {#move}
 
-`sub()` callback body:
-
-```lua
-{
-	items = {
-		{ from = Url("/root/foo.txt"), to = Url("/root/bar.txt") },
-		-- ...
-	}
-}
-```
-
-`sub_remote()` callback body:
-
-```lua
-{
-	items = {
-		{ from = Url("/root/foo.txt"), to = Url("/root/bar.txt") },
-		-- ...
-	}
-}
-```
+The `sub()` and `sub_remote()` callbacks receive an `items` list. Each item has a source [`Url`](./plugins/types.md#url) in `from` and a destination [`Url`](./plugins/types.md#url) in `to`.
 
 `--local-events` stdout payload:
 
@@ -319,27 +264,7 @@ move,0,1711957542289249,{"items":[{"from":"/root/foo.txt","to":"/root/bar.txt"}]
 
 ### `trash` - trash files {#trash}
 
-`sub()` callback body:
-
-```lua
-{
-	urls = {
-		Url("/root/foo.txt"),
-		-- ...
-	}
-}
-```
-
-`sub_remote()` callback body:
-
-```lua
-{
-	urls = {
-		Url("/root/foo.txt"),
-		-- ...
-	}
-}
-```
+The `sub()` and `sub_remote()` callbacks receive the trashed [`Url`](./plugins/types.md#url)s in a `urls` list.
 
 `--local-events` stdout payload:
 
@@ -355,27 +280,7 @@ trash,0,1711957542289249,{"urls":["/root/foo.txt"]}
 
 ### `delete` - delete files {#delete}
 
-`sub()` callback body:
-
-```lua
-{
-	urls = {
-		Url("/root/foo.txt"),
-		-- ...
-	}
-}
-```
-
-`sub_remote()` callback body:
-
-```lua
-{
-	urls = {
-		Url("/root/foo.txt"),
-		-- ...
-	}
-}
-```
+The `sub()` and `sub_remote()` callbacks receive the deleted [`Url`](./plugins/types.md#url)s in a `urls` list.
 
 `--local-events` stdout payload:
 
@@ -391,11 +296,7 @@ delete,0,1711957542289249,{"urls":["/root/foo.txt"]}
 
 ### `theme` - theme reloaded {#theme}
 
-`sub()` / `sub_remote()` callback body:
-
-```lua
-nil
-```
+The `sub()` and `sub_remote()` callbacks receive `nil`.
 
 `--local-events` stdout payload:
 
@@ -425,7 +326,7 @@ System reserves kind.
 
 ### `dds.lua` {#dds.lua}
 
-This plugin provides a `dds-emit` event kind, which is used for the implementation of the `ya emit` subcommand — `ya emit` is a shorthand for `ya pub`, and the emitted action will be converted into an equivalent `ya pub` event message.
+The DDS plugin runs actions sent by `ya emit` and `ya emit-to` and handles requests from `ya exec`.
 
 With `ya emit`, you can implement many interesting features, such as synchronizing the CWD of the current Yazi instance when exiting from a subshell:
 
@@ -434,10 +335,9 @@ With `ya emit`, you can implement many interesting features, such as synchronizi
 
 ```sh
 # Change Yazi's CWD to PWD on subshell exit
-if [[ -n "$YAZI_ID" ]]; then
-	function _yazi_cd() {
-		ya emit cd "$PWD"
-	}
+if [[ -n $YAZI_ID ]]; then
+	autoload -Uz add-zsh-hook
+	_yazi_cd() { ya emit cd "$PWD" }
 	add-zsh-hook zshexit _yazi_cd
 fi
 ```

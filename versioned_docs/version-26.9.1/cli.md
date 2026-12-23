@@ -5,9 +5,9 @@ description: Command-line interface for Yazi
 
 # CLI
 
-Yazi provides a command-line tool called `ya`, which is used to assist with tasks like plugin management, flavor management, DDS message publishing and subscribing, among other features.
+`ya` is an essential part of Yazi. It helps with tasks such as managing plugins and flavors, running Yazi actions, and publishing or subscribing to DDS messages.
 
-It is an essential component of Yazi. Most distributions include it by default when installing Yazi, but if yours doesn't, you'll need to [build it from source](./installation.md#source). Just be sure that the versions of both `ya` and `yazi` are exactly the same.
+Most distributions install `ya` alongside `yazi`. If yours does not, [build it from source](./installation.md#source). Use the same version of both commands.
 
 ## Package Manager {#pm}
 
@@ -23,7 +23,7 @@ ya pkg add owner/my-plugin
 ya pkg add yazi-rs/plugins:git
 ```
 
-and it will automatically clone them from GitHub, copy them to your plugins directory, and update the `package.toml` to lock their versions:
+`ya pkg add` clones the plugins from GitHub, copies them to your plugins directory, and records their versions in `package.toml`:
 
 ```toml
 # ~/.config/yazi/package.toml
@@ -71,7 +71,7 @@ use = "owner/my-plugin"
 + rev = "=9a1129c"
 ```
 
-For `add` and `delete`, they can accept multiple arguments, which means you can operate on multiple packages at once:
+`add` and `delete` accept multiple package names:
 
 ```sh
 ya pkg add owner/my-plugin yazi-rs/plugins:git

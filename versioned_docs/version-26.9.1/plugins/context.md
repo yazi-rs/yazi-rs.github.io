@@ -300,15 +300,6 @@ For instance, if `CWD` is `/foo`, and the file is `/foo/bar/baz`, then the prefi
 | `self` | `Self`    |
 | Return | `string?` |
 
-### `icon(self)` {#fs-file.icon}
-
-Icon of the file, or `nil` if no [`[icon]`](../configuration/theme.md#icon) rules match.
-
-| In/Out | Type    |
-| ------ | ------- |
-| `self` | `Self`  |
-| Return | `Icon?` |
-
 ### `style(self)` {#fs-file.style}
 
 Style of the file, or `nil` if no [`[filetype]`](../configuration/theme.md#filetype) rules match.

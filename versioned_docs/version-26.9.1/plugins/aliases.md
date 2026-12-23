@@ -17,17 +17,17 @@ Set of constants representing the origin of a position.
 
 Value that can be sent across threads. See [Sendable value](./overview.md#sendable) for more details.
 
-|       |                                                                                   |
-| ----- | --------------------------------------------------------------------------------- |
-| Alias | `nil` \| `boolean` \| `number` \| `string` \| `Url` \| `{ [Sendable]: Sendable }` |
+|       |                                                                                                                                   |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Alias | `nil` \| `boolean` \| `number` \| `string` \| `Url` \| `Path` \| `Id` \| `{ [boolean\|number\|string\|Url\|Path\|Id]: Sendable }` |
 
 ## Renderable {#renderable}
 
 Element that can be rendered.
 
-|       |                                                                                  |
-| ----- | -------------------------------------------------------------------------------- |
-| Alias | `Bar` \| `Border` \| `Clear` \| `Gauge` \| `Input` \| `Line` \| `List` \| `Text` |
+|       |                                                                                                       |
+| ----- | ----------------------------------------------------------------------------------------------------- |
+| Alias | `Bar` \| `Border` \| `Clear` \| `Fill` \| `Gauge` \| `Input` \| `Line` \| `List` \| `Table` \| `Text` |
 
 ## AsPos {#as-pos}
 

@@ -58,7 +58,7 @@ run = [ "act1", "act2" ]
 desc = "Multiple actions with `c`"
 ```
 
-TOML allows both syntaxes in the same file, but does not allow defining the same key both ways:
+TOML allows mixing these syntaxes for different keys, but does not allow defining the same key both ways:
 
 ```toml
 [mgr]
@@ -66,7 +66,7 @@ prepend_keymap = [
 	{ on = "<C-a>", run = "act1" },
 ]
 
-[[mgr.prepend_keymap]]
+[[mgr.append_keymap]]
 on  = [ "g", "b" ]
 run = "act2"
 ```
@@ -153,11 +153,11 @@ Cancel find, exit visual mode, clear selected, cancel filter, or cancel search.
 | `--all`         | Do all the below. |
 | `--find`        | Cancel find.      |
 | `--visual`      | Exit visual mode. |
-| `--select`      | Clear selected.   |
+| `--select`      | Clear selection.  |
 | `--filter`      | Cancel filter.    |
 | `--search`      | Cancel search.    |
 
-Automatically determine the operation by default, and it will only execute the selected operation after specifying the option; multiple options can be stacked.
+Without options, Yazi chooses an applicable operation. Pass one or more options to run only those operations.
 
 ### `quit` {#mgr.quit}
 
@@ -370,6 +370,10 @@ Create a file or directory. Ends with `/` (Unix) or `\` (Windows) for directorie
 | `--dir`         | Always create directories, regardless of whether end with `/` or `\`.                          |
 | `--force`       | Overwrite the destination file directly if it exists, without showing the confirmation dialog. |
 
+### `bulk_create` {#mgr.bulk_create}
+
+Create multiple files or directories from a list in your editor. Enter one path per line and end directory paths with `/` or `\` (Windows).
+
 ### `rename` {#mgr.rename}
 
 Rename a file or directory, or bulk rename if one or more items are selected (`$EDITOR` is used to edit the filenames by default, see [Specify a different editor for bulk renaming](../tips.md#bulk-editor) for details).
@@ -479,14 +483,14 @@ Set the visibility of hidden files.
 
 Set the [line mode](./yazi.md#mgr.linemode).
 
-| Argument/Option | Description                                                                                                                                                                                         |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"none"`        | No line mode.                                                                                                                                                                                       |
+| Argument/Option | Description                                                                                                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"none"`        | No line mode.                                                                                                                                                                        |
 | `"size"`        | Display the size in bytes of the file. Note that currently directory sizes are only evaluated when [`sort_by = "size"`](./yazi.md#mgr.sort_by), and this might change in the future. |
-| `"btime"`       | Display the birth time of the file.                                                                                                                                                                 |
-| `"mtime"`       | Display the last modified time of the file.                                                                                                                                                         |
-| `"permissions"` | Display the permissions of the file, only available on Unix-like systems.                                                                                                                           |
-| `"owner"`       | Display the owner of the file, only available on Unix-like systems.                                                                                                                                 |
+| `"btime"`       | Display the birth time of the file.                                                                                                                                                  |
+| `"mtime"`       | Display the last modified time of the file.                                                                                                                                          |
+| `"permissions"` | Display the permissions of the file, only available on Unix-like systems.                                                                                                            |
+| `"owner"`       | Display the owner of the file, only available on Unix-like systems.                                                                                                                  |
 
 ### `search` {#mgr.search}
 

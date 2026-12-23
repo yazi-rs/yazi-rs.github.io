@@ -132,8 +132,7 @@ Thanks to @tianze0926 for [sharing it](https://github.com/sxyazi/yazi/issues/623
 
 ## Folder-specific previewer and preloader {#folder-previewer}
 
-In addition to the `mime` rules, Yazi also has `url` rules for pre\{viewer,loader}, which accept a URL pattern.
-This allows for flexible creation of different pre\{viewer,loader} rules for various directories.
+In addition to `mime` rules, Yazi supports `url` rules for previewers and preloaders. Use URL patterns to set different rules for different directories.
 
 For example, you can use the `noop` builtin preloader for a remote mount point like `/remote`, disabling preloads in that directory:
 

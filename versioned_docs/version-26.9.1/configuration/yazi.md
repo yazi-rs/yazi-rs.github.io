@@ -279,7 +279,7 @@ Available rule options are as follows:
 
 With that:
 
-- You can [`spot`](./keymap.md#mgr.spot) on a file to check it's mime-type with the default <kbd>Tab</kbd> key.
+- You can [`spot`](./keymap.md#mgr.spot) on a file to check its MIME type with the default <kbd>Tab</kbd> key.
 - If `use` is an array containing multiple openers, all commands in these openers will be merged. [`open`](./keymap.md#mgr.open) will run the first of these commands; [`open --interactive`](./keymap.md#mgr.open) will list all of these commands in the "open with" menu.
 
 ## [tasks] {#tasks}
@@ -327,8 +327,6 @@ An array of `[width, height]`, maximum image size (in pixels) for decoding a sin
 :::warning
 Fetchers are not complete yet, and the API is subject to change without prior notice!
 :::
-
-TODO
 
 You can prepend or append new fetchers to the default `fetchers` under `[plugin]` by `prepend_fetchers` and `append_fetchers`, see [Configuration mixing](./overview.md#mixing) for details.
 Here are the available options for a single rule:

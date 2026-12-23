@@ -432,7 +432,7 @@ You can download the latest official binaries from GitHub Releases: https://gith
 
 On this page, we offer GNU/Musl builds to meet the needs of different users.
 
-This page also includes a [nightly release](https://github.com/sxyazi/yazi/releases/tag/nightly), which is built from the latest code within the past 6 hours.
+To try changes that have not reached a stable release, download the [latest published nightly build](https://github.com/sxyazi/yazi/releases/tag/nightly). The release page shows its source commit and build time.
 
 ## crates.io {#crates}
 
@@ -457,7 +457,7 @@ Or install the latest Git version of Yazi:
 cargo install --force --git https://github.com/sxyazi/yazi.git yazi-build
 ```
 
-If it fails to build, please check if `make` and `gcc` is installed on your system.
+If the build fails, check that `make` and `gcc` are installed.
 
 ## Cargo Binstall {#cargo-binstall}
 
@@ -504,7 +504,7 @@ move target\release-windows\ya.exe "%ProgramFiles%\ya.exe"
   </TabItem>
 </Tabs>
 
-If it fails to build, please check if `make` and `gcc` is installed on your system.
+If the build fails, check that `make` and `gcc` are installed.
 
 ## Build from source in debug mode {#debug}
 
@@ -549,4 +549,4 @@ $env:YAZI_LOG = "debug"; $env:RUST_BACKTRACE = 1; .\target\debug\yazi.exe
   </TabItem>
 </Tabs>
 
-If it fails to build, please check if `make` and `gcc` is installed on your system.
+If the build fails, check that `make` and `gcc` are installed.
