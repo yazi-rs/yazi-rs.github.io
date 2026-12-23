@@ -1,3 +1,4 @@
+import type { JSX } from "react"
 import clsx from "clsx"
 import Heading from "@theme/Heading"
 import styles from "./styles.module.css"
@@ -50,7 +51,7 @@ function Card({ title, Svg, description }: CardProps) {
 	)
 }
 
-export default function Landing(): JSX.Element {
+export default function Landing() {
 	return (
 		<section className={styles.features}>
 			<div className="container">

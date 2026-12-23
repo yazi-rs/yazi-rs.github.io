@@ -39,3 +39,7 @@ Write "filesystem" as one word in prose, documentation anchors, and links to tho
 Use the established project term for each action or concept. Don't use names of distinct actions or concepts interchangeably. When comparing them, use each one's own name.
 
 Lead with what users gain and why the feature works that way. Keep the tone direct and reassuring. Mention limits when they affect what users should expect or do, and don't promise more than the software guarantees.
+
+## Node.js
+
+Pin Node.js by major version only.

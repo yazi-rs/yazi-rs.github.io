@@ -26,7 +26,7 @@ function HomepageHeader() {
 	)
 }
 
-export default function Home(): JSX.Element {
+export default function Home() {
 	return (
 		<Layout description="Blazing fast terminal file manager written in Rust, based on async I/O.">
 			<HomepageHeader />
