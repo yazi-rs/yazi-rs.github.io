@@ -6,7 +6,7 @@ description: Learn how to configure Yazi's basic functionality.
 # yazi.toml
 
 :::info
-If you want to fine-tune the default settings, the first step is to [create your own configuration file](/docs/configuration/overview).
+If you want to fine-tune the default settings, the first step is to [create your own configuration file](./overview.md).
 :::
 
 ## [mgr] {#mgr}
@@ -68,7 +68,7 @@ This is useful for files that contain Hungarian characters.
 Line mode: display information associated with the file on the right side of the file list row.
 
 - `"none"`: No line mode.
-- `"size"`: Display the size in bytes of the file. Note that currently directory sizes are only evaluated when [`sort_by = "size"`](/docs/configuration/yazi#mgr.sort_by), and this might change in the future.
+- `"size"`: Display the size in bytes of the file. Note that currently directory sizes are only evaluated when [`sort_by = "size"`](./yazi.md#mgr.sort_by), and this might change in the future.
 - `"btime"`: Display the birth time of the file.
 - `"mtime"`: Display the last modified time of the file.
 - `"added"`: Display the date added when available.
@@ -236,11 +236,11 @@ Available options are as follows:
 - `block`: Open in a blocking manner. After setting this, Yazi will hide into a secondary screen and display the program on the main screen until it exits. During this time, it can receive I/O signals, which is useful for interactive programs.
 - `orphan`: Keep the process running even if Yazi has exited, once specified, the process will be detached from the task scheduling system.
 - `desc`: Description of the opener, displayed in interactive components, such as "Open with" and the help menu.
-- `for`: The opener is only available on this system, similar to [per-OS keybindings](/docs/configuration/keymap#per-os).
+- `for`: The opener is only available on this system, similar to [per-OS keybindings](./keymap.md#per-os).
 
 ## [open] {#open}
 
-Set rules for opening specific files. You can prepend or append rules to the default through `prepend_rules` and `append_rules` (See [Configuration mixing](/docs/configuration/overview#mixing) for details):
+Set rules for opening specific files. You can prepend or append rules to the default through `prepend_rules` and `append_rules` (See [Configuration mixing](./overview.md#mixing) for details):
 
 ```toml
 [open]
@@ -281,8 +281,8 @@ Available rule options are as follows:
 
 With that:
 
-- You can [`spot`](/docs/configuration/keymap#mgr.spot) on a file to check it's mime-type with the default <kbd>Tab</kbd> key.
-- If `use` is an array containing multiple openers, all commands in these openers will be merged. [`open`](/docs/configuration/keymap#mgr.open) will run the first of these commands; [`open --interactive`](/docs/configuration/keymap#mgr.open) will list all of these commands in the "open with" menu.
+- You can [`spot`](./keymap.md#mgr.spot) on a file to check it's mime-type with the default <kbd>Tab</kbd> key.
+- If `use` is an array containing multiple openers, all commands in these openers will be merged. [`open`](./keymap.md#mgr.open) will run the first of these commands; [`open --interactive`](./keymap.md#mgr.open) will list all of these commands in the "open with" menu.
 
 ## [tasks] {#tasks}
 
@@ -328,7 +328,7 @@ Fetchers are not complete yet, and the API is subject to change without prior no
 
 TODO
 
-You can prepend or append new fetchers to the default `fetchers` under `[plugin]` by `prepend_fetchers` and `append_fetchers`, see [Configuration mixing](/docs/configuration/overview#mixing) for details.
+You can prepend or append new fetchers to the default `fetchers` under `[plugin]` by `prepend_fetchers` and `append_fetchers`, see [Configuration mixing](./overview.md#mixing) for details.
 Here are the available options for a single rule:
 
 - `url`: Glob expression for file URL matching. Case-insensitive by default, prepend `\s` to make it sensitive.
@@ -339,7 +339,7 @@ Here are the available options for a single rule:
 
 ### previewers {#plugin.previewers}
 
-You can prepend or append new preview rules to the default `previewers` under `[plugin]` by `prepend_previewers` and `append_previewers`, see [Configuration mixing](/docs/configuration/overview#mixing) for details.
+You can prepend or append new preview rules to the default `previewers` under `[plugin]` by `prepend_previewers` and `append_previewers`, see [Configuration mixing](./overview.md#mixing) for details.
 Here are the available options for a single rule:
 
 - `url` (String): Glob expression for file URL matching. Case-insensitive by default, prepend `\s` to make it sensitive.
@@ -374,11 +374,11 @@ Yazi comes with these previewer plugins:
 - pdf: bridge between `pdftoppm` and the preview, offering mixed preview capabilities
 - archive: bridge between 7-Zip and the preview, offering mixed preview and concurrent rendering capabilities
 
-If you want to create your own previewer, see [Previewer API](/docs/plugins/overview#previewer).
+If you want to create your own previewer, see [Previewer API](../plugins/overview.md#previewer).
 
 ### preloaders {#plugin.preloaders}
 
-You can prepend or append new preloader rules to the default `preloaders` under `[plugin]` by `prepend_preloaders` and `append_preloaders`, see [Configuration mixing](/docs/configuration/overview#mixing) for details.
+You can prepend or append new preloader rules to the default `preloaders` under `[plugin]` by `prepend_preloaders` and `append_preloaders`, see [Configuration mixing](./overview.md#mixing) for details.
 Here are the available options for a single rule:
 
 - `url` (String): Glob expression for file URL matching. Case-insensitive by default, prepend `\s` to make it sensitive.
@@ -402,7 +402,7 @@ Yazi comes with these preloader plugins:
 - video: preloads and caches videos
 - pdf: preloads and caches PDFs.
 
-If you want to create your own preloader, see [Preloader API](/docs/plugins/overview#preloader).
+If you want to create your own preloader, see [Preloader API](../plugins/overview.md#preloader).
 
 ## [input] {#input}
 
@@ -420,7 +420,7 @@ The origin is the top-left corner of the input, and the offset is the increment 
 
 ### Origin {#input.origin}
 
-See [`Origin`](/docs/plugins/aliases#origin) for available values.
+See [`Origin`](../plugins/aliases.md#origin) for available values.
 
 ### Offset {#input.offset}
 
@@ -432,27 +432,27 @@ Some inputs have special placeholders that will be replaced with actual content 
 
 - cd_title: String
 
-  Title of the [`cd --interactive`](/docs/configuration/keymap/#mgr.cd) input used to enter the target path.
+  Title of the [`cd --interactive`](./keymap.md#mgr.cd) input used to enter the target path.
 
 - create_title: [String, String]
 
-  It's a tuple of 2-element: first for [`create`](/docs/configuration/keymap/#mgr.create) input title, second for `create --dir` action.
+  It's a tuple of 2-element: first for [`create`](./keymap.md#mgr.create) input title, second for `create --dir` action.
 
 - rename_title: String
 
-  Title of the [`rename`](/docs/configuration/keymap/#mgr.rename) input used to enter the new name.
+  Title of the [`rename`](./keymap.md#mgr.rename) input used to enter the new name.
 
 - filter_title: String
 
-  Title of the [`filter`](/docs/configuration/keymap/#mgr.filter) input used to enter the keyword.
+  Title of the [`filter`](./keymap.md#mgr.filter) input used to enter the keyword.
 
 - find_title: [String, String]
 
-  It's a tuple of 2-element: first for [`find`](/docs/configuration/keymap/#mgr.find), second for `find --previous`.
+  It's a tuple of 2-element: first for [`find`](./keymap.md#mgr.find), second for `find --previous`.
 
 - shell_title: [String, String]
 
-  It's a tuple of 2-element: first for [`shell --interactive`](/docs/configuration/keymap/#mgr.shell), second for `shell --interactive --block`.
+  It's a tuple of 2-element: first for [`shell --interactive`](./keymap.md#mgr.shell), second for `shell --interactive --block`.
 
 ## [confirm] {#confirm}
 

@@ -232,7 +232,7 @@ ui.Pos { "center", x = 5, y = 3, w = 20, h = 10 }
 
 Its only parameter is a table containing the following keys:
 
-- `[1]`: [Origin](/docs/plugins/aliases#origin) of the position.
+- `[1]`: [Origin](./aliases.md#origin) of the position.
 - `x`: X-offset relative to the origin, default is 0.
 - `y`: Y-offset relative to the origin, default is 0.
 - `w`: Width, default is 0.
@@ -244,7 +244,7 @@ Origin of the position.
 
 |      |                                          |
 | ---- | ---------------------------------------- |
-| Type | [`Origin`](/docs/plugins/aliases#origin) |
+| Type | [`Origin`](./aliases.md#origin) |
 
 ### `x` {#pos.x}
 
@@ -302,7 +302,7 @@ Apply a foreground color.
 | In/Out  | Type                                        |
 | ------- | ------------------------------------------- |
 | `self`  | `Self`                                      |
-| `color` | [`AsColor`](/docs/plugins/aliases#as-color) |
+| `color` | [`AsColor`](./aliases.md#as-color) |
 | Return  | `Self`                                      |
 
 ### `bg(self, color)` {#style.bg}
@@ -312,7 +312,7 @@ Apply a background color.
 | In/Out  | Type                                        |
 | ------- | ------------------------------------------- |
 | `self`  | `Self`                                      |
-| `color` | [`AsColor`](/docs/plugins/aliases#as-color) |
+| `color` | [`AsColor`](./aliases.md#as-color) |
 | Return  | `Self`                                      |
 
 ### `bold(self)` {#style.bold}
@@ -482,7 +482,7 @@ Make a new span.
 
 | In/Out  | Type                                      |
 | ------- | ----------------------------------------- |
-| `value` | [`AsSpan`](/docs/plugins/aliases#as-span) |
+| `value` | [`AsSpan`](./aliases.md#as-span) |
 | Return  | `Self`                                    |
 
 ## Line {#line}
@@ -575,7 +575,7 @@ Make a new line.
 
 | In/Out  | Type                                      |
 | ------- | ----------------------------------------- |
-| `value` | [`AsLine`](/docs/plugins/aliases#as-line) |
+| `value` | [`AsLine`](./aliases.md#as-line) |
 | Return  | `Self`                                    |
 
 ## Text {#text}
@@ -671,7 +671,7 @@ Make a new text.
 
 | In/Out  | Type                                      |
 | ------- | ----------------------------------------- |
-| `value` | [`AsText`](/docs/plugins/aliases#as-text) |
+| `value` | [`AsText`](./aliases.md#as-text) |
 | Return  | `Self`                                    |
 
 ## Layout {#layout}

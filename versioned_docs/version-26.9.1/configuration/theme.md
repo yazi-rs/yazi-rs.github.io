@@ -53,7 +53,7 @@ Appears in a format similar to `{ fg = "#e4e4e4", bg = "black", ... }`, and supp
 
 ## [flavor] {#flavor}
 
-See [flavor documentation](/docs/flavors/overview) for more details.
+See [flavor documentation](../flavors/overview.md) for more details.
 
 ### `dark` {#flavor.dark}
 
@@ -822,7 +822,7 @@ You can restrict the specific type of files through `is`, noting that it must be
 ## [icon] {#icon}
 
 Yazi has builtin support for [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons), a rich set of icons ready to use.
-If you want to add your own rules to this set, you can use `prepend_*` and `append_*` to prepend or append rules to the default ones (see [Configuration Mixing](/docs/configuration/overview#mixing) for details):
+If you want to add your own rules to this set, you can use `prepend_*` and `append_*` to prepend or append rules to the default ones (see [Configuration Mixing](./overview.md#mixing) for details):
 
 ```toml
 [icon]
@@ -856,7 +856,7 @@ Each icon rule contains the following properties:
 
 - `name` (globs, dirs, files, exts), or `if` (conds): the rule itself, which is a string
 - `text`: icon text, which is a string
-- `fg`: icon color, which is a [Color](/docs/configuration/theme#types.color)
+- `fg`: icon color, which is a [Color](./theme.md#types.color)
 
 Icons are matched according to the following priority:
 

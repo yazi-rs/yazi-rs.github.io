@@ -7,7 +7,7 @@ description: Learn how to access Yazi's sync context.
 
 ## cx {#cx}
 
-You can access all states within [sync context](/docs/plugins/overview#sync-context) through `cx`.
+You can access all states within [sync context](./overview.md#sync-context) through `cx`.
 
 ### `active` {#cx.active}
 
@@ -84,7 +84,7 @@ Tab-specific user preferences.
 
 ### `sort_by` {#tab-pref.sort_by}
 
-File sorting method. See [`sort_by`](/docs/configuration/yazi#mgr.sort_by) for details.
+File sorting method. See [`sort_by`](../configuration/yazi.md#mgr.sort_by) for details.
 
 |      |                                                                                                                  |
 | ---- | ---------------------------------------------------------------------------------------------------------------- |
@@ -92,7 +92,7 @@ File sorting method. See [`sort_by`](/docs/configuration/yazi#mgr.sort_by) for d
 
 ### `sort_sensitive` {#tab-pref.sort_sensitive}
 
-Sort case-sensitively. See [`sort_sensitive`](/docs/configuration/yazi#mgr.sort_sensitive) for details.
+Sort case-sensitively. See [`sort_sensitive`](../configuration/yazi.md#mgr.sort_sensitive) for details.
 
 |      |           |
 | ---- | --------- |
@@ -100,7 +100,7 @@ Sort case-sensitively. See [`sort_sensitive`](/docs/configuration/yazi#mgr.sort_
 
 ### `sort_reverse` {#tab-pref.sort_reverse}
 
-Display files in reverse order. See [`sort_reverse`](/docs/configuration/yazi#mgr.sort_reverse) for details.
+Display files in reverse order. See [`sort_reverse`](../configuration/yazi.md#mgr.sort_reverse) for details.
 
 |      |           |
 | ---- | --------- |
@@ -108,7 +108,7 @@ Display files in reverse order. See [`sort_reverse`](/docs/configuration/yazi#mg
 
 ### `sort_dir_first` {#tab-pref.sort_dir_first}
 
-Display directories first. See [`sort_dir_first`](/docs/configuration/yazi#mgr.sort_dir_first) for details.
+Display directories first. See [`sort_dir_first`](../configuration/yazi.md#mgr.sort_dir_first) for details.
 
 |      |           |
 | ---- | --------- |
@@ -116,7 +116,7 @@ Display directories first. See [`sort_dir_first`](/docs/configuration/yazi#mgr.s
 
 ### `sort_translit` {#tab-pref.sort_translit}
 
-Transliterate filenames for sorting. See [`sort_translit`](/docs/configuration/yazi#mgr.sort_translit) for details.
+Transliterate filenames for sorting. See [`sort_translit`](../configuration/yazi.md#mgr.sort_translit) for details.
 
 |      |           |
 | ---- | --------- |
@@ -124,7 +124,7 @@ Transliterate filenames for sorting. See [`sort_translit`](/docs/configuration/y
 
 ### `linemode` {#tab-pref.linemode}
 
-Line mode. See [`linemode`](/docs/configuration/yazi#mgr.linemode) for details.
+Line mode. See [`linemode`](../configuration/yazi.md#mgr.linemode) for details.
 
 |      |                                                                                            |
 | ---- | ------------------------------------------------------------------------------------------ |
@@ -132,7 +132,7 @@ Line mode. See [`linemode`](/docs/configuration/yazi#mgr.linemode) for details.
 
 ### `show_hidden` {#tab-pref.show_hidden}
 
-Show hidden files. See [`show_hidden`](/docs/configuration/yazi#mgr.show_hidden) for details.
+Show hidden files. See [`show_hidden`](../configuration/yazi.md#mgr.show_hidden) for details.
 
 |      |           |
 | ---- | --------- |
@@ -144,7 +144,7 @@ Selected [`File`](./types.md#file)s.
 
 ### `__len(self)` {#tab-selected.\_\_len}
 
-Returns the number of selected [File](/docs/plugins/types#file)s.
+Returns the number of selected [File](./types.md#file)s.
 
 | In/Out | Type      |
 | ------ | --------- |
@@ -153,7 +153,7 @@ Returns the number of selected [File](/docs/plugins/types#file)s.
 
 ### `__pairs(self)` {#tab-selected.\_\_pairs}
 
-Iterate over the selected [File](/docs/plugins/types#file)s.
+Iterate over the selected [File](./types.md#file)s.
 
 | In/Out | Type                                  |
 | ------ | ------------------------------------- |
@@ -190,7 +190,7 @@ Current working directory.
 
 |      |                                  |
 | ---- | -------------------------------- |
-| Type | [`Url`](/docs/plugins/types#url) |
+| Type | [`Url`](./types.md#url) |
 
 ### `offset` {#tab-folder.offset}
 
@@ -257,11 +257,11 @@ Access each file by index.
 
 ## fs::File {#fs-file}
 
-A file lives in the current context, which inherits from [`File`](/docs/plugins/types#file) but has many more context-specific properties and methods.
+A file lives in the current context, which inherits from [`File`](./types.md#file) but has many more context-specific properties and methods.
 
 |         |                                    |                                  |
 | ------- | ---------------------------------- | -------------------------------- |
-| Inherit | [`File`](/docs/plugins/types#file) | To access basic file attributes. |
+| Inherit | [`File`](./types.md#file) | To access basic file attributes. |
 
 ### `is_hovered` {#fs-file.is_hovered}
 
@@ -302,7 +302,7 @@ For instance, if `CWD` is `/foo`, and the file is `/foo/bar/baz`, then the prefi
 
 ### `icon(self)` {#fs-file.icon}
 
-Icon of the file, or `nil` if no [`[icon]`](/docs/configuration/theme#icon) rules match.
+Icon of the file, or `nil` if no [`[icon]`](../configuration/theme.md#icon) rules match.
 
 | In/Out | Type    |
 | ------ | ------- |
@@ -311,7 +311,7 @@ Icon of the file, or `nil` if no [`[icon]`](/docs/configuration/theme#icon) rule
 
 ### `style(self)` {#fs-file.style}
 
-Style of the file, or `nil` if no [`[filetype]`](/docs/configuration/theme#filetype) rules match.
+Style of the file, or `nil` if no [`[filetype]`](../configuration/theme.md#filetype) rules match.
 
 | In/Out | Type     |
 | ------ | -------- |
@@ -474,7 +474,7 @@ Returns the number of yanked files.
 
 ### `__pairs(self)` {#mgr-yanked.\_\_pairs}
 
-Iterate over the yanked [File](/docs/plugins/types#file)s.
+Iterate over the yanked [File](./types.md#file)s.
 
 | In/Out | Type                                  |
 | ------ | ------------------------------------- |

@@ -22,15 +22,15 @@ It deeply integrates with a publish-subscribe model based on the Lua API.
 
 The DDS has three usage:
 
-- [Plugin API](/docs/plugins/utils#ps): Using Lua-based publish-subscribe model as the message carrier.
-- [`ya pub` and `ya pub-to`](#ya-pub): Using [`ya` CLI tool](/docs/cli) as the message carrier.
-- [`ya emit` and `ya emit-to`](#ya-emit): Using [`ya` CLI tool](/docs/cli) as the action carrier.
+- [Plugin API](./plugins/utils.md#ps): Using Lua-based publish-subscribe model as the message carrier.
+- [`ya pub` and `ya pub-to`](#ya-pub): Using [`ya` CLI tool](./cli.md) as the message carrier.
+- [`ya emit` and `ya emit-to`](#ya-emit): Using [`ya` CLI tool](./cli.md) as the action carrier.
 - [Real-time `stdout` reporting](#stdout-reporting): Using `stdout` as the carrier.
 
 ### `ya pub` and `ya pub-to` {#ya-pub}
 
 If you're in a Yazi subshell where the `$YAZI_ID` environment variable is set, you can send a message to the current instance using `ya pub`.
-It requires a `kind` argument, which is consistent with [`ps.pub()`](/docs/plugins/utils#ps.pub):
+It requires a `kind` argument, which is consistent with [`ps.pub()`](./plugins/utils.md#ps.pub):
 
 ```sh
 ya pub <kind> --str "string body"
@@ -41,7 +41,7 @@ ya pub <kind> --json '{"key":"json body"}'
 ya pub extract --list "/root/a.zip" "/root/b.7z"
 ```
 
-You can also send a message to a specified remote instance(s) using `ya pub-to`, with the required `receiver` and `kind` arguments, consistent with [`ps.pub_to()`](/docs/plugins/utils#ps.pub_to):
+You can also send a message to a specified remote instance(s) using `ya pub-to`, with the required `receiver` and `kind` arguments, consistent with [`ps.pub_to()`](./plugins/utils.md#ps.pub_to):
 
 ```sh
 ya pub-to <receiver> <kind> --str "string body"
@@ -69,7 +69,7 @@ Both commands support three body formats:
 
 If you're in a Yazi subshell where the `$YAZI_ID` environment variable is set, you can use `ya emit` to send an action to the current instance for execution.
 
-The action format is the same as what you'd write in the [`keymap.toml`](/docs/configuration/keymap):
+The action format is the same as what you'd write in the [`keymap.toml`](./configuration/keymap.md):
 
 ```sh
 ya emit <action> <args>
@@ -482,7 +482,7 @@ Source code: https://github.com/sxyazi/yazi/blob/main/yazi-plugin/preset/plugins
 
 ### `extract.lua` {#extract.lua}
 
-This plugin provides an `extract` event kind for archive extraction, which accepts an array of file URL. You can bind it as [the opener](/docs/configuration/yazi#opener) for archives:
+This plugin provides an `extract` event kind for archive extraction, which accepts an array of file URL. You can bind it as [the opener](./configuration/yazi.md#opener) for archives:
 
 ```toml
 # ~/.config/yazi/yazi.toml

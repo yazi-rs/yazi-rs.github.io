@@ -118,13 +118,13 @@ That's it! you can now get Yazi's image preview working properly.
 
 The builtin terminal emulator (`:term`) in Neovim [doesn't support any graphic protocols](https://github.com/neovim/neovim/issues/4349), so Yazi will try to fallback to X11/Wayland/Chafa in sequence.
 
-Note that Überzug++ might display images in the wrong position; in that case, please adjust it manually using [`ueberzug_offset`](/docs/configuration/yazi/#preview.ueberzug_scale).
+Note that Überzug++ might display images in the wrong position; in that case, please adjust it manually using [`ueberzug_offset`](./configuration/yazi.md#preview.ueberzug_scale).
 
 ## Why won't my images adapt to terminal size? {#size}
 
 The size of the image depends on two factors:
 
-1. The [max_width](/docs/configuration/yazi#preview.max_width) and [max_height](/docs/configuration/yazi#preview.max_height) config options, which need to be adjusted by the user as needed.
+1. The [max_width](./configuration/yazi.md#preview.max_width) and [max_height](./configuration/yazi.md#preview.max_height) config options, which need to be adjusted by the user as needed.
 2. Terminal pixel size.
 
 Yazi will use the smaller of these two factors as the image preview size.
@@ -162,7 +162,7 @@ which indicates the image protocol detected and used by Yazi:
 
 ## Why can't I preview images via Überzug++? {#debug-ueberzug}
 
-This may be a problem with Überzug++ itself. Please [run Yazi in debug mode](/docs/plugins/overview#logging), then hover over the image that's causing the issue.
+This may be a problem with Überzug++ itself. Please [run Yazi in debug mode](./plugins/overview.md#logging), then hover over the image that's causing the issue.
 
 Then find the last Überzug++ command in your log file sorted by time, it is usually at the very end of the file and looks like:
 

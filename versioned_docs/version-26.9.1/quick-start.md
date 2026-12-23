@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Quick Start
 
-Once you've [installed Yazi](/docs/installation), start the program with:
+Once you've [installed Yazi](./installation.md), start the program with:
 
 ```sh
 yazi
@@ -210,8 +210,8 @@ Further navigation actions can be found in the table below.
 | <kbd>Z</kbd>                    | [Cd][mgr.cd] to a directory via zoxide                                            |
 | <kbd>g</kbd> ⇒ <kbd>Space</kbd> | [Cd][mgr.cd] to a directory or [reveal][mgr.reveal] a file via interactive prompt |
 
-[mgr.cd]: /docs/configuration/keymap#mgr.cd
-[mgr.reveal]: /docs/configuration/keymap#mgr.reveal
+[mgr.cd]: ./configuration/keymap.md#mgr.cd
+[mgr.reveal]: ./configuration/keymap.md#mgr.reveal
 
 ### Selection
 
@@ -338,4 +338,4 @@ View running background tasks or failed tasks in the task manager.
 
 ## Flavors
 
-Pick a color scheme you like from our [flavors repository](https://github.com/yazi-rs/flavors), or [cook a flavor](/docs/flavors/overview#cooking)!
+Pick a color scheme you like from our [flavors repository](https://github.com/yazi-rs/flavors), or [cook a flavor](./flavors/overview.md#cooking)!

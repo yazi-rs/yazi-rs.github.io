@@ -9,7 +9,7 @@ import KeymapGait from './keymap-gait.md'
 # keymap.toml
 
 :::info
-If you want to fine-tune the default settings, the first step is to [create your own configuration file](/docs/configuration/overview).
+If you want to fine-tune the default settings, the first step is to [create your own configuration file](./overview.md).
 :::
 
 You can change Yazi's keybindings in your `keymap.toml` file, which consists of the following 8 layers:
@@ -252,7 +252,7 @@ run  = 'cd "E:\\Pictures"'  # We need to escape the backslash
 desc = 'Cd to E:\Pictures'
 ```
 
-Check out the [resources page](/docs/resources) for a more comprehensive bookmark plugin.
+Check out the [resources page](../resources.md) for a more comprehensive bookmark plugin.
 
 ### `follow` {#mgr.follow}
 
@@ -301,7 +301,7 @@ Enter visual mode.
 
 ### `open` {#mgr.open}
 
-Open the selected files using [the rules in `[open]`](/docs/configuration/yazi#open).
+Open the selected files using [the rules in `[open]`](./yazi.md#open).
 
 | Argument/Option | Description                                                                            |
 | --------------- | -------------------------------------------------------------------------------------- |
@@ -372,7 +372,7 @@ Create a file or directory. Ends with `/` (Unix) or `\` (Windows) for directorie
 
 ### `rename` {#mgr.rename}
 
-Rename a file or directory, or bulk rename if one or more items are selected (`$EDITOR` is used to edit the filenames by default, see [Specify a different editor for bulk renaming](/docs/tips#bulk-editor) for details).
+Rename a file or directory, or bulk rename if one or more items are selected (`$EDITOR` is used to edit the filenames by default, see [Specify a different editor for bulk renaming](../tips.md#bulk-editor) for details).
 
 - `--hovered`: Always rename the hovered file regardless of the selection state.
 - `--force`: Overwrite the destination file directly if it exists, without showing the confirmation dialog.
@@ -463,7 +463,7 @@ on = "d"
 desc = "Trash selected files"
 ```
 
-To write a shell script across multiple lines, use a TOML multiline literal string (`'''`) or multiline basic string (`"""`). See [this example](/docs/tips#email-selected-files).
+To write a shell script across multiple lines, use a TOML multiline literal string (`'''`) or multiline basic string (`"""`). See [this example](../tips.md#email-selected-files).
 
 ### `hidden` {#mgr.hidden}
 
@@ -477,12 +477,12 @@ Set the visibility of hidden files.
 
 ### `linemode` {#mgr.linemode}
 
-Set the [line mode](/docs/configuration/yazi#mgr.linemode).
+Set the [line mode](./yazi.md#mgr.linemode).
 
 | Argument/Option | Description                                                                                                                                                                                         |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `"none"`        | No line mode.                                                                                                                                                                                       |
-| `"size"`        | Display the size in bytes of the file. Note that currently directory sizes are only evaluated when [`sort_by = "size"`](/docs/configuration/yazi#mgr.sort_by), and this might change in the future. |
+| `"size"`        | Display the size in bytes of the file. Note that currently directory sizes are only evaluated when [`sort_by = "size"`](./yazi.md#mgr.sort_by), and this might change in the future. |
 | `"btime"`       | Display the birth time of the file.                                                                                                                                                                 |
 | `"mtime"`       | Display the last modified time of the file.                                                                                                                                                         |
 | `"added"`       | Display the date added when available.                                                                                                                                                              |
@@ -528,7 +528,7 @@ Move the cursor to the next or previous occurrence.
   - `"random"`: Sort randomly.
 - `--reverse`: Display files in reverse order. `--reverse` or `--reverse=yes` to enable, `--reverse=no` to disable.
 - `--dir-first`: Display directories first. `--dir-first` or `--dir-first=yes` to enable, `--dir-first=no` to disable.
-- `--translit`: Transliterate filenames for sorting, see [sort_translit](/docs/configuration/yazi#mgr.sort_translit) for details. `--translit` or `--translit=yes` to enable, `--translit=no` to disable.
+- `--translit`: Transliterate filenames for sorting, see [sort_translit](./yazi.md#mgr.sort_translit) for details. `--translit` or `--translit=yes` to enable, `--translit=no` to disable.
 
 ### `tab_create` {#mgr.tab_create}
 
@@ -545,7 +545,7 @@ If neither `[url]` nor `--current` is specified, will use the startup directory 
 | --------------- | ----------------------------------------------- |
 | `[n]`           | Close the tab at position `n`, starting from 0. |
 
-If you want to close the current tab, use the [`close`](/docs/configuration/keymap/#mgr.close) action instead.
+If you want to close the current tab, use the [`close`](./keymap.md#mgr.close) action instead.
 
 ### `tab_switch` {#mgr.tab_switch}
 
@@ -566,7 +566,7 @@ Open the help menu.
 
 ### `plugin` {#mgr.plugin}
 
-See [Functional plugin](/docs/plugins/overview#functional-plugin).
+See [Functional plugin](../plugins/overview.md#functional-plugin).
 
 ### `noop` {#mgr.noop}
 
@@ -629,7 +629,7 @@ Open the help menu.
 
 ### `plugin` {#tasks.plugin}
 
-See [Functional plugin](/docs/plugins/overview#functional-plugin).
+See [Functional plugin](../plugins/overview.md#functional-plugin).
 
 ### `noop` {#tasks.noop}
 
@@ -661,7 +661,7 @@ Copy the content from the spotter.
 
 ### `plugin` {#spot.plugin}
 
-See [Functional plugin](/docs/plugins/overview#functional-plugin).
+See [Functional plugin](../plugins/overview.md#functional-plugin).
 
 ### `noop` {#spot.noop}
 
@@ -691,7 +691,7 @@ Open the help menu.
 
 ### `plugin` {#pick.plugin}
 
-See [Functional plugin](/docs/plugins/overview#functional-plugin).
+See [Functional plugin](../plugins/overview.md#functional-plugin).
 
 ### `noop` {#pick.noop}
 
@@ -817,7 +817,7 @@ Kill the specified range of characters. This action is only available in insert 
 
 ### `plugin` {#input.plugin}
 
-See [Functional plugin](/docs/plugins/overview#functional-plugin). This action is only available in normal mode.
+See [Functional plugin](../plugins/overview.md#functional-plugin). This action is only available in normal mode.
 
 ### `noop` {#input.noop}
 
@@ -861,7 +861,7 @@ Open the help menu.
 
 ### `plugin` {#cmp.plugin}
 
-See [Functional plugin](/docs/plugins/overview#functional-plugin).
+See [Functional plugin](../plugins/overview.md#functional-plugin).
 
 ### `noop` {#cmp.noop}
 
@@ -883,7 +883,7 @@ Clear the filter, or hide the help menu.
 
 ### `plugin` {#help.plugin}
 
-See [Functional plugin](/docs/plugins/overview#functional-plugin).
+See [Functional plugin](../plugins/overview.md#functional-plugin).
 
 ### `noop` {#help.noop}
 

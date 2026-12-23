@@ -416,7 +416,7 @@ Whether the file has the sticky bit set.
 
 Length of the file in bytes.
 
-If you want to get the size of a directory, use [`size()`](/docs/plugins/context#fs-file.size) instead.
+If you want to get the size of a directory, use [`size()`](./context.md#fs-file.size) instead.
 
 |      |           |
 | ---- | --------- |
@@ -484,7 +484,7 @@ Unix permission representation, such as `drwxr-xr-x`.
 
 ## File {#file}
 
-Bare file without any context information. See also [`fs::File`](/docs/plugins/context#fs-file).
+Bare file without any context information. See also [`fs::File`](./context.md#fs-file).
 
 ### `url` {#file.url}
 
@@ -554,7 +554,7 @@ Text of the icon.
 
 ### `style` {#icon.style}
 
-[Style](/docs/plugins/layout#style) of the icon.
+[Style](./layout.md#style) of the icon.
 
 |      |         |
 | ---- | ------- |

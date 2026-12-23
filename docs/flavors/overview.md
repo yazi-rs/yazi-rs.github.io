@@ -43,7 +43,7 @@ Each flavor is a directory with a [kebab-case](https://developer.mozilla.org/en-
 
 Where:
 
-- `flavor.toml` is this flavor's configuration file, in the format consistent with the [user's `theme.toml`](/docs/configuration/theme).
+- `flavor.toml` is this flavor's configuration file, in the format consistent with the [user's `theme.toml`](../configuration/theme.md).
 - `tmtheme.xml` is a [tmTheme file](https://www.sublimetext.com/docs/color_schemes_tmtheme.html) that matches the colors of this flavor for code highlighting.
 - `README.md` and `preview.png` are the description and the preview image of this flavor, respectively.
 - `LICENSE` and `LICENSE-tmtheme` are the licenses for the flavor and the `tmtheme.xml` file, respectively.
@@ -79,7 +79,7 @@ Make sure your `theme.toml` doesn't contain anything other than `[flavor]`, unle
 We recommend using the new flavor format instead of the old theme, because flavors:
 
 - More powerful - auto dark/light mode switching with the terminal
-- Easier to update - can be managed with the [`ya pkg` package manager](/docs/cli#pm)
+- Easier to update - can be managed with the [`ya pkg` package manager](../cli.md#pm)
 - Offers configuration merging - override some styles from `flavor.toml` in your own `theme.toml`
 
 ## Why is my flavor/theme not working? {#why-not-working}
@@ -98,7 +98,7 @@ This is usually because the flavor or theme contains outdated color configuratio
 
    A Yazi theme or flavor can optionally stylize only certain components, i.e., it doesn't necessarily style everything. For components without a specified style, the [preset configuration](https://github.com/sxyazi/yazi/tree/shipped/yazi-config/preset) will be applied.
 
-   See [theme.toml](/docs/configuration/theme) for a complete list of available fields, and make sure your `theme.toml` or `flavor.toml` includes them.
+   See [theme.toml](../configuration/theme.md) for a complete list of available fields, and make sure your `theme.toml` or `flavor.toml` includes them.
 
 ## Cooking a flavor {#cooking}
 

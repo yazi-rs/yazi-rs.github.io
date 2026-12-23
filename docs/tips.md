@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 These tips require prior knowledge of the Yazi configuration file.
 
-If you are using Yazi for the first time, please read our [configuration](/docs/configuration/overview) and [plugins](/docs/plugins/overview) documentation first.
+If you are using Yazi for the first time, please read our [configuration](./configuration/overview.md) and [plugins](./plugins/overview.md) documentation first.
 
 ## Full border {#full-border}
 
@@ -155,7 +155,7 @@ previewers = []
 
 ## Drag and drop
 
-Yazi has built-in support for [Drag and Drop](/docs/dnd), but if your terminal doesn't support it yet, you can use [`dragon`](https://github.com/mwh/dragon) or [`windrop`](https://github.com/Dking08/windrop) as a workaround:
+Yazi has built-in support for [Drag and Drop](./dnd.md), but if your terminal doesn't support it yet, you can use [`dragon`](https://github.com/mwh/dragon) or [`windrop`](https://github.com/Dking08/windrop) as a workaround:
 
 <Tabs>
   <TabItem value="linux" label="Linux" default>
@@ -478,7 +478,7 @@ Thanks to @UncleGravity for [sharing it](https://discord.com/channels/1136203602
 
 ## Specify a different editor for bulk renaming {#bulk-editor}
 
-For bulk renaming, Yazi finds the first matching opener in your [`[open]`](/docs/configuration/yazi#open) rules with:
+For bulk renaming, Yazi finds the first matching opener in your [`[open]`](./configuration/yazi.md#open) rules with:
 
 |         | Value               |
 | ------- | ------------------- |
@@ -560,7 +560,7 @@ run = "shell --block -- neomutt -a %s"
 While Yazi is already fast, there is still plenty of room for optimization for specific users or under certain conditions:
 
 - For users who don't need image previews at all, disabling the default `image` previewer and preloader will make Yazi faster by reducing the I/O read file and CPU decode image consumption.
-- For users managing network files, it's recommended to [disable all previewers and preloaders](/docs/tips#folder-previewer) since previewing and preloading these files means they need to be downloaded locally.
-- For low-spec devices like Raspberry Pi, [reducing the concurrency](/docs/configuration/yazi#tasks) will make Yazi faster since the default configuration is optimized for PCs, and high concurrency on these low-spec devices may have the opposite effect.
+- For users managing network files, it's recommended to [disable all previewers and preloaders](./tips.md#folder-previewer) since previewing and preloading these files means they need to be downloaded locally.
+- For low-spec devices like Raspberry Pi, [reducing the concurrency](./configuration/yazi.md#tasks) will make Yazi faster since the default configuration is optimized for PCs, and high concurrency on these low-spec devices may have the opposite effect.
 - For users who don't need accurate mime-type, [`mime-ext.yazi`](https://github.com/yazi-rs/plugins/tree/main/mime-ext.yazi) may be useful, as it simply returns mime-type based on file extensions, while Yazi defaults to obtaining mime-type based on file content for accuracy. Mime-type is used for matching opening, previewing, rendering rules. Encourage users to choose an appropriate `mime` plugin based on their needs, which is why we decided to open it up to plugin developers.
-- For high-performance terminal emulators, lowering the [`image_delay` option](/docs/configuration/yazi/#preview.image_delay) or setting it to 0 can reduce image preview latency.
+- For high-performance terminal emulators, lowering the [`image_delay` option](./configuration/yazi.md#preview.image_delay) or setting it to 0 can reduce image preview latency.

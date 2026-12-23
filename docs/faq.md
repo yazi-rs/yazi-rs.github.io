@@ -12,7 +12,7 @@ See [Why is Yazi fast?](/blog/why-is-yazi-fast).
 ## Why can't I edit text files? {#why-cant-edit}
 
 Yazi defaults to using `$EDITOR` as the text editor for Linux/macOS.
-If you are unable to edit files, please check your Bash/Zsh/Fish configuration file for settings like `export EDITOR=vim`. You can also [change Yazi's text opener](/docs/configuration/yazi#opener) from `$EDITOR` to vim/nvim/nano, etc.
+If you are unable to edit files, please check your Bash/Zsh/Fish configuration file for settings like `export EDITOR=vim`. You can also [change Yazi's text opener](./configuration/yazi.md#opener) from `$EDITOR` to vim/nvim/nano, etc.
 
 On Windows, `$EDITOR` isn't a thing, so set your preferred editor in Yazi's text opener.
 
@@ -20,7 +20,7 @@ On Windows, `$EDITOR` isn't a thing, so set your preferred editor in Yazi's text
 
 Yazi relies on `file(1)` to obtain the file mimetype to run the corresponding opener and previewer rules, please check whether your system has it pre-installed.
 
-For Windows, please make sure you have set the `YAZI_FILE_ONE` environment variable as per the [Windows Requirements](/docs/installation#windows).
+For Windows, please make sure you have set the `YAZI_FILE_ONE` environment variable as per the [Windows Requirements](./installation.md#windows).
 
 ## Why are the icons not displayed properly? {#icons-incorrect-display}
 
@@ -49,7 +49,7 @@ An archive is a file, so it's "openable", but it's also "enterable" as a directo
 
 This is also true for an actual directory: it can be entered in Yazi or opened in programs like VS Code or desktop file managers.
 
-If you truly don't need to distinguish between them, use this [smart-enter tip](/docs/tips#smart-enter).
+If you truly don't need to distinguish between them, use this [smart-enter tip](./tips.md#smart-enter).
 
 ## Why do my icons shrink in [kitty](https://sw.kovidgoyal.net/kitty/), and enlarge when scrolling? {#why-icons-shrink}
 
@@ -72,7 +72,7 @@ On the other hand, tasks with `orphan=false` are scheduled through the Yazi task
 
 Yazi has `nerd-fonts` icons enabled by default, it looks really cool!
 
-If you don't want to use it and want things to be calm, sure, you can modify these icons as much as you want in [`theme.toml`](/docs/configuration/theme):
+If you don't want to use it and want things to be calm, sure, you can modify these icons as much as you want in [`theme.toml`](./configuration/theme.md):
 
 ```toml
 [status]

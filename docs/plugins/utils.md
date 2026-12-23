@@ -9,7 +9,7 @@ description: Learn how to use Yazi's Lua API.
 
 ### `file_cache(opts)` {#ya.file_cache}
 
-Calculate the cached [Url](/docs/plugins/types#url) corresponding to the given file.
+Calculate the cached [Url](./types.md#url) corresponding to the given file.
 
 ```lua
 ya.file_cache {
@@ -201,7 +201,7 @@ local answer = ya.confirm {
 
 ### `dbg(msg, ...)` {#ya.dbg}
 
-Append messages to [the log file](/docs/plugins/overview#logging) at the debug level:
+Append messages to [the log file](./overview.md#logging) at the debug level:
 
 ```lua
 ya.dbg("Hello", "World!")                       -- Multiple arguments are supported
@@ -216,7 +216,7 @@ ya.dbg({ foo = "bar", baz = 123, qux = true })  -- Any type of data is supported
 
 ### `err(msg, ...)` {#ya.err}
 
-Append messages to [the log file](/docs/plugins/overview#logging) at the error level:
+Append messages to [the log file](./overview.md#logging) at the error level:
 
 ```lua
 ya.err("Hello", "World!")                       -- Multiple arguments are supported
@@ -328,7 +328,7 @@ Under the hood, it automatically propagates Rust's [`Poll::Pending`](https://doc
 
 Make a function synchronous.
 
-See [Async context](/docs/plugins/overview#async-context).
+See [Async context](./overview.md#async-context).
 
 | In/Out | Type                 |
 | ------ | -------------------- |
@@ -345,7 +345,7 @@ Run a function asynchronously on the main thread.
 
 `fn` should contain only async I/O, such as calls to other async APIs. Avoid blocking calls like Lua's `io.open()` and `os.execute()`.
 
-`fn` runs in an asynchronous context but can access any [Sendable values](/docs/plugins/overview#sendable) from the outer synchronous context, for example:
+`fn` runs in an asynchronous context but can access any [Sendable values](./overview.md#sendable) from the outer synchronous context, for example:
 
 ```lua
 --- @sync entry
@@ -359,7 +359,7 @@ end
 return { entry = entry }
 ```
 
-See [Async context](/docs/plugins/overview#async-context).
+See [Async context](./overview.md#async-context).
 
 | In/Out | Type                 |
 | ------ | -------------------- |
@@ -837,7 +837,7 @@ ui.truncate("Hello, World!", 5, "middle")
 
 ## ps {#ps}
 
-Yazi's DDS (Data Distribution Service) uses a Lua-based publish-subscribe model as its carrier. That is, you can achieve cross-instance communication and state persistence through the `ps` API. See [DDS](/docs/dds) for details.
+Yazi's DDS (Data Distribution Service) uses a Lua-based publish-subscribe model as its carrier. That is, you can achieve cross-instance communication and state persistence through the `ps` API. See [DDS](../dds.md) for details.
 
 The following functions can only be used within a sync context.
 
@@ -854,7 +854,7 @@ For example, the combination of the plugin `my-plugin` and the kind `event1` wou
 
 | In/Out  | Type       | Note                                                                          |
 | ------- | ---------- | ----------------------------------------------------------------------------- |
-| `kind`  | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds)         |
+| `kind`  | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](../dds.md#kinds)         |
 | `value` | `Sendable` | [Sendable value][sendable] that follows [Ownership transfer rules][ownership] |
 | Return  | `unknown`  | -                                                                             |
 
@@ -875,7 +875,7 @@ Where:
 | In/Out     | Type       | Note                                                                          |
 | ---------- | ---------- | ----------------------------------------------------------------------------- |
 | `receiver` | `integer`  | -                                                                             |
-| `kind`     | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds)         |
+| `kind`     | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](../dds.md#kinds)         |
 | `value`    | `Sendable` | [Sendable value][sendable] that follows [Ownership transfer rules][ownership] |
 | Return     | `unknown`  | -                                                                             |
 
@@ -919,7 +919,7 @@ ps.unsub("my-message")
 
 | In/Out | Type      | Note                                                                  |
 | ------ | --------- | --------------------------------------------------------------------- |
-| `kind` | `string`  | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds) |
+| `kind` | `string`  | Alphanumeric with dashes, cannot be [built-in kinds](../dds.md#kinds) |
 | Return | `unknown` | -                                                                     |
 
 ### `unsub_remote(kind)` {#ps.unsub_remote}
@@ -1365,8 +1365,8 @@ local ok, err = child:write_all(src)
 
 Ensure that the child's stdin is available when calling this method, specifically:
 
-1. [`stdin(Command.PIPED)`](/docs/plugins/utils#Command.stdin) is set.
-2. [`take_stdin()`](/docs/plugins/utils#Child.take_stdin) has never been called.
+1. [`stdin(Command.PIPED)`](./utils.md#Command.stdin) is set.
+2. [`take_stdin()`](./utils.md#Child.take_stdin) has never been called.
 
 Otherwise, an error will be thrown.
 
@@ -1386,8 +1386,8 @@ local ok, err = child:flush()
 
 Ensure that the child's stdin is available when calling this method, specifically:
 
-1. [`stdin(Command.PIPED)`](/docs/plugins/utils#Command.stdin) is set.
-2. [`take_stdin()`](/docs/plugins/utils#Child.take_stdin) has never been called.
+1. [`stdin(Command.PIPED)`](./utils.md#Command.stdin) is set.
+2. [`take_stdin()`](./utils.md#Child.take_stdin) has never been called.
 
 Otherwise, an error will be thrown.
 
@@ -1443,7 +1443,7 @@ Take and return the stdin stream of the child process:
 local stdin = child:take_stdin()
 ```
 
-This method can only be called once and is only applicable to processes with [`stdin(Command.PIPED)`](/docs/plugins/utils#Command.stdin) set;
+This method can only be called once and is only applicable to processes with [`stdin(Command.PIPED)`](./utils.md#Command.stdin) set;
 otherwise, it returns `nil`.
 
 | In/Out | Type     |
@@ -1485,7 +1485,7 @@ Take and return the stderr stream of the child process:
 local stderr = child:take_stderr()
 ```
 
-See [`take_stdout()`](/docs/plugins/utils#Child.take_stdout) for an example.
+See [`take_stdout()`](./utils.md#Child.take_stdout) for an example.
 
 This method can only be called once and is only applicable to processes with [`stderr(Command.PIPED)`](#Command.stderr) set;
 otherwise, it returns `nil`.
@@ -1543,8 +1543,8 @@ Exit code of the child process.
 
 <!-- Links -->
 
-[sendable]: /docs/plugins/overview#sendable
-[ownership]: /docs/plugins/overview#ownership
-[url]: /docs/plugins/types#url
+[sendable]: ./overview.md#sendable
+[ownership]: ./overview.md#ownership
+[url]: ./types.md#url
 [stat]: ./types.md#stat
-[error]: /docs/plugins/types#error
+[error]: ./types.md#error

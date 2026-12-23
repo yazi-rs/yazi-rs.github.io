@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 # vfs.toml
 
 :::info
-If you want to fine-tune the default settings, the first step is to [create your own configuration file](/docs/configuration/overview).
+If you want to fine-tune the default settings, the first step is to [create your own configuration file](./overview.md).
 :::
 
 You can register any scheme in your `vfs.toml` as a VFS provider, for example:
@@ -32,7 +32,7 @@ Once registered, you can access them by the combination of `scheme://domain`, fo
 yazi sftp://my-server
 ```
 
-You can also reference them from Yazi's [built-in actions](/docs/configuration/keymap) in `keymap.toml`, for example the [`cd`](/docs/configuration/keymap#mgr.cd) action:
+You can also reference them from Yazi's [built-in actions](./keymap.md) in `keymap.toml`, for example the [`cd`](./keymap.md#mgr.cd) action:
 
 ```toml
 [[mgr.prepend_keymap]]
@@ -41,7 +41,7 @@ run  = "cd sftp://my-server"
 desc = "Go to my-server"
 ```
 
-Or the [`reveal`](/docs/configuration/keymap#mgr.reveal) action:
+Or the [`reveal`](./keymap.md#mgr.reveal) action:
 
 ```toml
 [[mgr.prepend_keymap]]

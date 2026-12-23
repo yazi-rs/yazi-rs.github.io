@@ -44,7 +44,7 @@ Where:
 A plugin has two usages:
 
 - [Functional plugin](#functional-plugin): Bind the `plugin` action to a key in `keymap.toml`, and activate it by pressing the key.
-- [Custom previewers, preloaders](/docs/configuration/yazi#plugin): Configure them as previewers or preloaders under `[plugin]` of your `yazi.toml`.
+- [Custom previewers, preloaders](../configuration/yazi.md#plugin): Configure them as previewers or preloaders under `[plugin]` of your `yazi.toml`.
 
 ### Functional plugin {#functional-plugin}
 
@@ -102,7 +102,7 @@ return {
 
 ### Sync context {#sync-context}
 
-The sync context accompanies the entire app lifecycle, which is active during UI rendering (UI plugins), and on executing [sync functional plugins](/docs/plugins/overview#@sync).
+The sync context accompanies the entire app lifecycle, which is active during UI rendering (UI plugins), and on executing [sync functional plugins](./overview.md#@sync).
 
 For better performance, the sync context is created only at the app's start and remains singular throughout. Thus, plugins running within this context share states,
 prompting plugin developers to use plugin-specific state persistence for their plugins to prevent global space contamination:
@@ -174,7 +174,7 @@ if some_condition then
 end
 ```
 
-Passing data into and returning data from a `ya.sync()` block involves cross-thread data exchange. If the data contains userdata, it causes [Ownership transfer](/docs/plugins/overview#ownership).
+Passing data into and returning data from a `ya.sync()` block involves cross-thread data exchange. If the data contains userdata, it causes [Ownership transfer](./overview.md#ownership).
 
 ## Annotations {#annotations}
 
@@ -237,22 +237,22 @@ When the user presses <kbd>j</kbd> or <kbd>k</kbd> to switch between hovering fi
 
 | Key    | Description                                                                                                     |
 | ------ | --------------------------------------------------------------------------------------------------------------- |
-| `area` | [Rect](/docs/plugins/layout#rect) of the available preview area.                                                |
+| `area` | [Rect](./layout.md#rect) of the available preview area.                                                |
 | `args` | Arguments passed to the previewer.                                                                              |
-| `file` | [File](/docs/plugins/types#file) to be previewed.                                                               |
+| `file` | [File](./types.md#file) to be previewed.                                                               |
 | `skip` | Number of units to skip. The units depend on your previewer, such as lines for code and percentages for videos. |
 
 When the user presses <kbd>J</kbd> or <kbd>K</kbd> to scroll the preview of the file, `seek` is called, with:
 
 | Key     | Description                                                      |
 | ------- | ---------------------------------------------------------------- |
-| `file`  | [File](/docs/plugins/types#file) being scrolled.                 |
-| `area`  | [Rect](/docs/plugins/layout#rect) of the available preview area. |
+| `file`  | [File](./types.md#file) being scrolled.                 |
+| `area`  | [Rect](./layout.md#rect) of the available preview area. |
 | `units` | Number of units to scroll.                                       |
 
 The task of `peek` is to draw in the preview area based on the values of `file` and `skip`. This process is asynchronous.
 
-The task of `seek` is to change the value of `skip` based on user behavior and trigger `peek` again. It's synchronous, meaning you can access [the context](/docs/plugins/context).
+The task of `seek` is to change the value of `skip` based on user behavior and trigger `peek` again. It's synchronous, meaning you can access [the context](./context.md).
 
 There are some preset previewers and preloaders you can refer to: [Yazi Preset Plugins](https://github.com/sxyazi/yazi/tree/shipped/yazi-plugin/preset/plugins)
 
@@ -275,9 +275,9 @@ It receives a `job` parameter, which is a table:
 
 | Key    | Description                                                      |
 | ------ | ---------------------------------------------------------------- |
-| `area` | [Rect](/docs/plugins/layout#rect) of the available preview area. |
+| `area` | [Rect](./layout.md#rect) of the available preview area. |
 | `args` | Arguments passed to the preloader.                               |
-| `file` | [File](/docs/plugins/types#file) to be preloaded.                |
+| `file` | [File](./types.md#file) to be preloaded.                |
 | `skip` | Always `0`                                                       |
 
 And returns a `(complete, err)`:
@@ -302,7 +302,7 @@ Yazi's plugin can run concurrently on multiple threads. For better performance, 
 - Boolean
 - Number
 - String
-- [Url](/docs/plugins/types#url)
+- [Url](./types.md#url)
 - Table and nested tables, with the above types as values
 
 ## Ownership transfer {#ownership}
@@ -311,9 +311,9 @@ Yazi's plugin system inherits [Rust's ownership and lifetime](https://doc.rust-l
 
 All [userdata](https://www.lua.org/pil/28.1.html) are native Rust types that have their own ownership to ensure safe and efficient transfers across different threads, avoiding any memory reallocation overhead. Specifically:
 
-- [Url](/docs/plugins/types#url)
+- [Url](./types.md#url)
 
-Passing these userdata to a cross-thread function like [`ya.emit()`](/docs/plugins/utils#ya.emit) transfers ownership. After transfer, the original userdata is no longer available, for example:
+Passing these userdata to a cross-thread function like [`ya.emit()`](./utils.md#ya.emit) transfers ownership. After transfer, the original userdata is no longer available, for example:
 
 ```lua
 local target = Url("/tmp")
@@ -350,7 +350,7 @@ If you have no experience with Lua, you can quickly get started through https://
 
 ### Logging {#logging}
 
-If you want to debug some runtime data, use [`ya.dbg()`](/docs/plugins/utils#ya.dbg) and [`ya.err()`](/docs/plugins/utils#ya.err) to print what you want to debug to either:
+If you want to debug some runtime data, use [`ya.dbg()`](./utils.md#ya.dbg) and [`ya.err()`](./utils.md#ya.err) to print what you want to debug to either:
 
 - `~/.local/state/yazi/yazi.log` on Unix-like systems.
 - `%AppData%\yazi\state\yazi.log` on Windows.
@@ -385,5 +385,5 @@ otherwise, no logs will be recorded. Its value can be (in descending order of ve
 ### Debugging preset plugins
 
 1. Clone the latest source code.
-2. Go to the `yazi-plugin/preset` folder and find the plugin you want to debug, make changes, such as [logging certain runtime data](/docs/plugins/overview#logging).
-3. [Build in debug mode](/docs/installation#debug) and run the `yazi` binary with an appropriate `YAZI_LOG`.
+2. Go to the `yazi-plugin/preset` folder and find the plugin you want to debug, make changes, such as [logging certain runtime data](./overview.md#logging).
+3. [Build in debug mode](../installation.md#debug) and run the `yazi` binary with an appropriate `YAZI_LOG`.

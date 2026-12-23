@@ -23,4 +23,4 @@ I'm excited to see more terminals supporting it in the future!
 
 ## Workaround
 
-If your terminal doesn't support the DnD protocol, you might want to try [this workaround](/docs/tips#drag-and-drop).
+If your terminal doesn't support the DnD protocol, you might want to try [this workaround](./tips.md#drag-and-drop).

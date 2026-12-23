@@ -9,9 +9,9 @@ description: Learn how to configure Yazi.
 
 Yazi uses four TOML configuration files:
 
-- [`yazi.toml`](/docs/configuration/yazi) - General configuration.
-- [`keymap.toml`](/docs/configuration/keymap) - Keybindings configuration.
-- [`theme.toml`](/docs/configuration/theme) - Color scheme configuration.
+- [`yazi.toml`](./yazi.md) - General configuration.
+- [`keymap.toml`](./keymap.md) - Keybindings configuration.
+- [`theme.toml`](./theme.md) - Color scheme configuration.
 - [`vfs.toml`](./vfs.md) - Virtual filesystem providers.
 
 You can find the default configuration files on the **_`shipped`_** tag, [https://github.com/sxyazi/yazi/tree/**_shipped_**/yazi-config/preset](https://github.com/sxyazi/yazi/tree/shipped/yazi-config/preset).
