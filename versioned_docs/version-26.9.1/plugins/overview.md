@@ -52,7 +52,7 @@ You can bind a `plugin` action to a specific key in your `keymap.toml` with:
 
 | Argument/Option | Description                                           |
 | --------------- | ----------------------------------------------------- |
-| `[name]`        | Required, the name of the plugin to run.              |
+| `[name]`        | Required, name of the plugin to run.                  |
 | `[args]`        | Optional, shell-style arguments passed to the plugin. |
 
 For example, `plugin test -- foo --bar --baz=qux` will run the `test` plugin with the arguments `foo --bar --baz=qux` in an async context.
@@ -76,9 +76,9 @@ Shorthands will be treated as positional arguments at the moment, but as Yazi ad
 
 ## Sync vs Async {#sync-vs-async}
 
-The plugin system is designed with an async-first philosophy. Therefore, unless specifically specified, such as the [`@sync` annotation](/docs/plugins/overview#@sync), all plugins run in an async context.
+Functional plugins normally run in an async context. Use the [`@sync`](#@sync) annotation to run a functional plugin method in the sync context.
 
-There is one exception: the user's `init.lua` is synchronous, since `init.lua` is often used to initialize plugin configurations:
+UI plugins and your `init.lua` run in the sync context. Use `init.lua` to configure plugins at startup:
 
 ```lua
 -- ~/.config/yazi/init.lua
@@ -109,7 +109,7 @@ prompting plugin developers to use plugin-specific state persistence for their p
 
 ```lua
 --- @sync entry
--- ~/.config/yazi/test.yazi/main.lua
+-- ~/.config/yazi/plugins/test.yazi/main.lua
 return {
   entry = function(state)
     state.i = state.i or 0
@@ -319,14 +319,14 @@ Passing these userdata to a cross-thread function like [`ya.emit()`](/docs/plugi
 local target = Url("/tmp")
 ya.emit("cd", { target })  -- Ownership transferred
 
-ya.dbg(tostring(url)) -- Error: userdata has been destructed
+ya.dbg(tostring(target)) -- Error: userdata has been destructed
 ```
 
-To keep the original, clone a new userdata and pass that instead, but this allocates extra memory - `Url()` constructor can accept a `Url` userdata and return a new clone of that `Url`:
+To keep the original, clone a new userdata with `ya.clone()` and pass that instead, but it allocates extra memory:
 
 ```diff
 - ya.emit("cd", { target })
-+ ya.emit("cd", { Url(target) })
++ ya.emit("cd", { ya.clone(target) })
 ```
 
 A smarter way is to reverse the order of execution, use the `target` before it's transferred, to avoid the need for cloning:

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-description: Learn how to register virtual file systems
+description: Learn how to register virtual filesystems
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';

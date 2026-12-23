@@ -9,7 +9,7 @@ Line, Text, Input, List, Bar, Border, and Gauge are renderable elements; others 
 
 ## Rect {#rect}
 
-A Rect is represented an area within the terminal by four attributes:
+A `Rect` represents an area in the terminal using four attributes:
 
 ```lua
 ui.Rect {
@@ -18,8 +18,6 @@ ui.Rect {
 	w = 20, -- width
 	h = 30, -- height
 }
-
-ui.Rect.default  -- Equal to `ui.Rect { x = 0, y = 0, w = 0, h = 0 }`
 ```
 
 You can get a pre-computed `Rect` through [`ui.Layout()`](#layout).
@@ -644,12 +642,12 @@ Set the wrap of the text.
 
 ### `max_width(self)` {#text.max_width}
 
-Calculate the maximum width of the text across all lines.
+Returns the greatest width among the lines.
 
-| In/Out | Type      |
-| ------ | --------- |
-| `self` | `Self`    |
-| Return | `integer` |
+| In/Out | Type       |
+| ------ | ---------- |
+| `self` | `Self`     |
+| Return | `integer?` |
 
 ### `style(self, style)` {#text.style}
 
@@ -765,7 +763,7 @@ Make a new layout.
 
 ## Constraint {#constraint}
 
-A constraint that defines the size of a layout element.
+Constraint that defines the size of a layout element.
 
 Constraints can be used to specify a fixed size, a percentage of the available space, a ratio of
 the available space, a minimum or maximum size or a fill proportional value for a layout
@@ -1058,24 +1056,28 @@ Set the area of the border.
 
 If `rect` is not specified, it returns the current area.
 
-### `type(self, type)` {#border.type}
+### `set(self, set)` {#border.set}
 
-Set the type of the border.
+Choose the set of characters that draw the border's sides and corners.
 
-| In/Out | Type      |
-| ------ | --------- |
-| `self` | `Self`    |
-| `type` | `integer` |
-| Return | `self`    |
+```lua
+ui.Border(ui.Edge.ALL):set("rounded")
+```
 
-The `type` accepts the following constants:
+| In/Out  | Type     |
+| ------- | -------- |
+| `self`  | `Self`   |
+| `set`   | `string` |
+| Return  | `self`   |
 
-- `ui.Border.PLAIN`
-- `ui.Border.ROUNDED`
-- `ui.Border.DOUBLE`
-- `ui.Border.THICK`
-- `ui.Border.QUADRANT_INSIDE`
-- `ui.Border.QUADRANT_OUTSIDE`
+Available sets:
+
+- `"plain"`
+- `"rounded"`
+- `"double"`
+- `"thick"`
+- `"quadrant-inside"`
+- `"quadrant-outside"`
 
 ### `style(self, style)` {#border.style}
 

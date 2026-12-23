@@ -30,13 +30,19 @@ If the file is not allowed to be cached, such as it's ignored in the user config
 
 ### `emit(action, args)` {#ya.emit}
 
-Send an action to the [`[mgr]`](/docs/configuration/keymap#mgr) without waiting for the executor to execute:
+Send an action without waiting for it to finish. By default, actions go to [`[mgr]`](../configuration/keymap.md#mgr):
 
 ```lua
 ya.emit("action", { "hello", 123, foo = true, bar_baz = "world" })
 
 -- Equivalent to:
 -- action "hello" "123" --foo --bar-baz="world"
+```
+
+You can also send an action to another layer by adding a `<layer>:` prefix:
+
+```lua
+ya.emit("input:close", {})
 ```
 
 | In/Out   | Type                              | Note                                                                                    |
@@ -47,7 +53,7 @@ ya.emit("action", { "hello", 123, foo = true, bar_baz = "world" })
 
 ### `image_show(url, rect)` {#ya.image_show}
 
-Display the image of `url` within the `rect`, and the image will downscale to fit the area automatically:
+Display a local image from `url` within `rect`, scaling it down to fit if needed.
 
 | In/Out    | Type               |
 | --------- | ------------------ |
@@ -58,7 +64,7 @@ Display the image of `url` within the `rect`, and the image will downscale to fi
 
 ### `image_precache(src, dist)` {#ya.image_precache}
 
-Pre-cache the image of `src` as `dist` based on user-configured [`max_width` and `max_height`](/docs/configuration/yazi#preview).
+Cache the image from `src` at `dist` using the configured [`max_width` and `max_height`](../configuration/yazi.md#preview). Both URLs must point to local paths.
 
 | In/Out    | Type               |
 | --------- | ------------------ |
@@ -87,8 +93,7 @@ local cand = ya.which {
 }
 ```
 
-When the user clicks a valid candidate, `ya.which` returns the 1-based index of that `cand`;
-otherwise, it returns `nil`, indicating that the user has canceled the key operation.
+When key presses select a candidate, `ya.which()` returns its 1-based index. If no candidate is selected, it returns `nil`.
 
 | In/Out    | Type                                                                     |
 | --------- | ------------------------------------------------------------------------ |
@@ -126,7 +131,7 @@ Returns `(value, event)`:
   - 2: The user has canceled the input.
   - 3: The user has changed the input (only if `realtime` is true).
 
-When `realtime = true` specified, `ya.input()` returns a receiver, which has a `recv()` method that can be called multiple times to receive events:
+With `realtime = true`, `ya.input()` returns a receiver. Call `recv()` repeatedly to read input events:
 
 ```lua
 local input = ya.input {
@@ -338,7 +343,7 @@ This API is highly experimental at the moment, and its behavior may change in th
 
 Run a function asynchronously on the main thread.
 
-`fn` should contain only async I/O operations, i.g., calls to other async APIs, and should not include any sync I/O, or blocking tasks, such as Lua's `io.open()`, `os.system()`.
+`fn` should contain only async I/O, such as calls to other async APIs. Avoid blocking calls like Lua's `io.open()` and `os.execute()`.
 
 `fn` runs in an asynchronous context but can access any [Sendable values](/docs/plugins/overview#sendable) from the outer synchronous context, for example:
 
@@ -351,7 +356,7 @@ local function entry()
 	end)
 end
 
-return { entry }
+return { entry = entry }
 ```
 
 See [Async context](/docs/plugins/overview#async-context).
@@ -379,15 +384,13 @@ Returns the family of the operating system.
 
 ### `hash(str)` {#ya.hash}
 
-Returns the hash of `str`:
+Generate a non-cryptographic hash of a string, for example to name a cache file.
 
 ```lua
 ya.hash("Hello, World!")
 ```
 
-It is designed to work with algorithm-independent tasks, such as generating file cache names.
-
-The current implementation uses MD5, but it will be replaced with a faster hash algorithm, like [xxHash](https://github.com/Cyan4973/xxHash), in the future. So, don't rely on this implementation detail.
+The algorithm may change in the future.
 
 | In/Out    | Type               |
 | --------- | ------------------ |
@@ -397,7 +400,7 @@ The current implementation uses MD5, but it will be replaced with a faster hash 
 
 ### `quote(str)` {#ya.quote}
 
-Quote characters in `str` that may have special meaning in a shell:
+Quote `str` for use as a single shell argument:
 
 ```lua
 local handle = io.popen("ls " .. ya.quote(filename))
@@ -428,11 +431,11 @@ ya.clipboard("new content")
 
 ### `time()` {#ya.time}
 
-Returns the current timestamp, which is a float, the integer part represents the seconds, and the decimal part represents the milliseconds.
+Return the current `Time`.
 
-| In/Out | Type     |
-| ------ | -------- |
-| Return | `number` |
+| In/Out | Type   |
+| ------ | ------ |
+| Return | `Time` |
 
 ### `sleep(secs)` {#ya.sleep}
 
@@ -525,9 +528,9 @@ This API was added to compensate for the lack of a [`getcwd`][getcwd] in Lua; it
 local url, err = fs.cwd()
 ```
 
-You probably will never need it, and more likely, you'll need [`cx.active.current.cwd`][folder-cwd], which is the current directory where the user is working.
+For the active tab's working directory, use [`cx.active.current.cwd`][folder-cwd] in a synchronous context.
 
-Specifically, when the user changes the directory, `cx.active.current.cwd` gets updated immediately, while synchronizing this update with the file system via `chdir` involves I/O operations, such as checking if the directory is valid.
+Specifically, when the user changes the directory, `cx.active.current.cwd` gets updated immediately, while synchronizing this update with the filesystem via `chdir` involves I/O operations, such as checking if the directory is valid.
 
 So, there may be some delay, which is particularly noticeable on slow devices. For example, when an HDD wakes up from sleep, it typically takes 3~4 seconds.
 
@@ -540,31 +543,21 @@ It is useful if you just need a valid directory as the CWD of a process to start
 
 [getcwd]: https://man7.org/linux/man-pages/man3/getcwd.3.html
 [chdir]: https://man7.org/linux/man-pages/man2/chdir.2.html
-[folder-cwd]: /docs/plugins/context#tab-folder.cwd
+[folder-cwd]: ./context.md#tab-folder.cwd
 
-### `cha(url, follow)` {#fs.cha}
+### `stat(url)` {#fs.stat}
 
-Get the [Cha][cha] of the specified `url`:
-
-```lua
--- Not following symbolic links
-local cha, err = fs.cha(url)
-
--- Follow symbolic links
-local cha, err = fs.cha(url, true)
-```
-
-Returns `(cha, err)`:
-
-- `cha`: The [Cha][cha] of the specified `url` if the operation succeeds.
-- `err`: [`Error`][error] of the failure.
+Read a file's [`Stat`][stat], following symbolic links.
 
 | In/Out    | Type               |
 | --------- | ------------------ |
 | `url`     | `Url`              |
-| `follow`  | `boolean?`         |
-| Return    | `Cha?, Error?`     |
+| Return    | `Stat?, Error?`    |
 | Available | Async context only |
+
+### `lstat(url)` {#fs.lstat}
+
+Read a file's [`Stat`][stat] without following symbolic links. The argument and return types are the same as [`fs.stat()`](#fs.stat).
 
 ### `write(url, data)` {#fs.write}
 
@@ -621,7 +614,7 @@ Returns `(ok, err)`:
 
 ### `remove(type, url)` {#fs.remove}
 
-Remove file(s) at the `url` of the file system:
+Remove file(s) at the `url` of the filesystem:
 
 ```lua
 local ok, err = fs.remove("file", Url("/tmp/test.txt"))
@@ -629,7 +622,7 @@ local ok, err = fs.remove("file", Url("/tmp/test.txt"))
 
 Where `type` can be one of the following:
 
-- `"file"`: Removes a file from the file system.
+- `"file"`: Removes a file from the filesystem.
 - `"dir"`: Removes an existing, empty directory.
 - `"dir_all"`: Removes a directory at this url, after removing all its contents. Use carefully!
 - `"dir_clean"`: Remove all empty directories under it, and if the directory itself is empty afterward, remove it as well.
@@ -652,11 +645,11 @@ Reads the directory contents of `url`:
 
 ```lua
 local files, err = fs.read_dir(url, {
-	-- Glob pattern to filter files out if provided.
+	-- If set, include only entries that match this glob pattern.
 	glob = nil,
 	-- Maximum number of files to read, defaults to unlimited.
 	limit = 10,
-	-- Whether to resolve symbolic links, defaults to `false`.
+	-- Try to read full metadata for each entry, including symlink target information. Defaults to `false`.
 	resolve = false,
 })
 ```
@@ -699,44 +692,41 @@ Note that:
 Rename a file from the source `from`, to the destination `to`.
 
 ```lua
-local ok, err = fs.rename(Url("/tmp/old.txt"), Url("/tmp/new.txt"))
+local url, err = fs.rename(Url("/tmp/old.txt"), Url("/tmp/new.txt"))
 ```
 
-Returns `(ok, err)`:
+Returns the resulting `url` on success.
 
-- `ok`: Whether the operation succeeds, which is a `boolean`.
-- `err`: [`Error`][error] of the failure.
+On filesystems that allow duplicate names, `to` is a suggested destination. For example, in the trash filesystem, the returned `url` is based on `to`, with a unique key that identifies the renamed entry.
 
 Note that:
 
 - This function will overwrite the destination file.
-- This function does not work if `from` and `to` are on different file systems.
+- This function does not work if `from` and `to` are on different filesystems.
 
-To move files across file systems, use a combination of [`fs.copy()`](#fs.copy) and [`fs.remove()`](#fs.remove):
-
-```lua
-local from = Url("/mnt/dev1/a")
-local to = Url("/mnt/dev2/b")
-
-local ok, err = fs.rename(from, to)
-if not ok and err.kind == "CrossesDevices" then
-	local len, err = fs.copy(from, to)
-	if len and not err then
-		fs.remove("file", from)
-	end
-end
-```
+To move files across filesystems, use [`fs.move()`](#fs.move).
 
 | In/Out    | Type               |
 | --------- | ------------------ |
 | `from`    | `Url`              |
 | `to`      | `Url`              |
-| Return    | `boolean, Error?`  |
+| Return    | `Url?, Error?`     |
+| Available | Async context only |
+
+### `move(from, to)` {#fs.move}
+
+Move a file to another URL, including across filesystems. The first return value is the number of bytes transferred.
+
+| In/Out    | Type               |
+| --------- | ------------------ |
+| `from`    | `Url`              |
+| `to`      | `Url`              |
+| Return    | `integer?, Error?` |
 | Available | Async context only |
 
 ### `unique(type, url)` {#fs.unique}
 
-Create a file or a directory with the unique name from the given `url` to ensure it's unique in the file system:
+Create a file or a directory with the unique name from the given `url` to ensure it's unique in the filesystem:
 
 ```lua
 local url, err = fs.unique("file", Url("/tmp/test.txt"))
@@ -830,24 +820,20 @@ end)
 | Return    | `unknown`         |
 | Available | Sync context only |
 
-### `truncate(text, opts)` {#ui.truncate}
+### `truncate(text, max, mode)` {#ui.truncate}
 
-Truncate the `text` to the specified width and return the truncated result:
+Truncate `text` to fit within `max` terminal columns and return the truncated text.
 
 ```lua
-ui.truncate("Hello, World!", {
-	-- Maximum width of the text.
-	max = 5,
-	-- Whether to truncate the text from right-to-left.
-	rtl = false
-})
+ui.truncate("Hello, World!", 5, "middle")
 ```
 
-| In/Out | Type                              |
-| ------ | --------------------------------- |
-| `text` | `string`                          |
-| `opts` | `{ max: integer, rtl: boolean? }` |
-| Return | `string`                          |
+| In/Out | Type                          |
+| ------ | ----------------------------- |
+| `text` | `string`                      |
+| `max`  | `integer`                     |
+| `mode` | `("start"\|"middle"\|"end")?` |
+| Return | `string`                      |
 
 ## ps {#ps}
 
@@ -866,11 +852,11 @@ ps.pub("greeting", "Hello, World!")
 Since the `kind` is used globally, to add the plugin name as the prefix is a best practice.
 For example, the combination of the plugin `my-plugin` and the kind `event1` would be `my-plugin-event1`.
 
-| In/Out  | Type       | Note                                                                            |
-| ------- | ---------- | ------------------------------------------------------------------------------- |
-| `kind`  | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds)           |
-| `value` | `Sendable` | A [Sendable value][sendable] that follows [Ownership transfer rules][ownership] |
-| Return  | `unknown`  | -                                                                               |
+| In/Out  | Type       | Note                                                                          |
+| ------- | ---------- | ----------------------------------------------------------------------------- |
+| `kind`  | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds)         |
+| `value` | `Sendable` | [Sendable value][sendable] that follows [Ownership transfer rules][ownership] |
+| Return  | `unknown`  | -                                                                             |
 
 ### `pub_to(receiver, kind, value)` {#ps.pub_to}
 
@@ -886,12 +872,12 @@ Where:
 - Remote - `receiver` isn't the current instance, and is subscribed to this `kind` via `sub_remote()`, it will receive the message.
 - Broadcast - `receiver` is `0`, all remote instances subscribed to this `kind` via `sub_remote()` will receive the message.
 
-| In/Out     | Type       | Note                                                                            |
-| ---------- | ---------- | ------------------------------------------------------------------------------- |
-| `receiver` | `integer`  | -                                                                               |
-| `kind`     | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds)           |
-| `value`    | `Sendable` | A [Sendable value][sendable] that follows [Ownership transfer rules][ownership] |
-| Return     | `unknown`  | -                                                                               |
+| In/Out     | Type       | Note                                                                          |
+| ---------- | ---------- | ----------------------------------------------------------------------------- |
+| `receiver` | `integer`  | -                                                                             |
+| `kind`     | `string`   | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds)         |
+| `value`    | `Sendable` | [Sendable value][sendable] that follows [Ownership transfer rules][ownership] |
+| Return     | `unknown`  | -                                                                             |
 
 ### `sub(kind, callback)` {#ps.sub}
 
@@ -907,11 +893,11 @@ end)
 
 It runs in a sync context, so you can access all states via `cx` for the data of interest.
 
-| In/Out     | Type                  | Note                                                                  |
-| ---------- | --------------------- | --------------------------------------------------------------------- |
-| `kind`     | `string`              | Alphanumeric with dashes, cannot be [built-in kinds](/docs/dds#kinds) |
-| `callback` | `fun(body: Sendable)` | No time-consuming work should be done in the callback                 |
-| Return     | `unknown`             | -                                                                     |
+| In/Out     | Type                  | Note                                                            |
+| ---------- | --------------------- | --------------------------------------------------------------- |
+| `kind`     | `string`              | Alphanumeric with dashes, or a [built-in kind](../dds.md#kinds) |
+| `callback` | `fun(body: Sendable)` | No time-consuming work should be done in the callback           |
+| Return     | `unknown`             | -                                                               |
 
 ### `sub_remote(kind, callback)` {#ps.sub_remote}
 
@@ -1090,7 +1076,7 @@ Returns `(ok, err)`:
 
 ### `flush(self)` {#Fd.flush}
 
-Flushes the file descriptor, making sure all data gets written to the underlying storage.
+Flush pending writes. A successful flush does not guarantee that the data is on disk.
 
 ```lua
 local url = Url("/tmp/test.txt")
@@ -1317,13 +1303,13 @@ You can access the runtime data of this process through its proprietary methods.
 
 ### `read(self, len)` {#Child.read}
 
-Reads data from the available data source alternately:
+Read up to `len` bytes from either piped output stream:
 
 ```lua
 local data, event = child:read(1024)
 ```
 
-"available data source" refers to `stdout` or `stderr` that has `Command.PIPED` set, or them both, the `event` indicates where the data comes from:
+Pipe `stdout`, `stderr`, or both with `Command.PIPED`. The `event` indicates where the data came from:
 
 - Data comes from stdout, if event is 0.
 - Data comes from stderr, if event is 1.
@@ -1354,7 +1340,7 @@ Same as [`read_line()`](#Child.read_line), except it accepts a table of options:
 
 ```lua
 local line, event = child:read_line_with {
-	-- Timeout to read
+	-- Timeout in milliseconds
 	timeout = 500,
 }
 ```
@@ -1438,7 +1424,7 @@ local output, err = child:wait_with_output()
 
 ### `start_kill(self)` {#Child.start_kill}
 
-Send a SIGTERM signal to the child process:
+Force the child process to exit without waiting for it to finish:
 
 ```lua
 local ok, err = child:start_kill()
@@ -1470,7 +1456,7 @@ otherwise, it returns `nil`.
 Take and return the stdout stream of the child process:
 
 ```lua
-local stderr = child:take_stdout()
+local stdout = child:take_stdout()
 ```
 
 which is useful when redirecting stdout to another process's stdin:
@@ -1483,7 +1469,7 @@ local rev = Command("rev"):stdin(echo:take_stdout()):stdout(Command.PIPED):outpu
 ya.dbg(rev.stdout) -- "olleH\n"
 ```
 
-This method can only be called once and is only applicable to processes with [`stdout(Command.PIPED)`](/docs/plugins/utils#Command.stdin) set;
+This method can only be called once and is only applicable to processes with [`stdout(Command.PIPED)`](#Command.stdout) set;
 otherwise, it returns `nil`.
 
 | In/Out | Type     |
@@ -1501,7 +1487,7 @@ local stderr = child:take_stderr()
 
 See [`take_stdout()`](/docs/plugins/utils#Child.take_stdout) for an example.
 
-This method can only be called once and is only applicable to processes with [`stderr(Command.PIPED)`](/docs/plugins/utils#Command.stdin) set;
+This method can only be called once and is only applicable to processes with [`stderr(Command.PIPED)`](#Command.stderr) set;
 otherwise, it returns `nil`.
 
 | In/Out | Type     |
@@ -1560,5 +1546,5 @@ Exit code of the child process.
 [sendable]: /docs/plugins/overview#sendable
 [ownership]: /docs/plugins/overview#ownership
 [url]: /docs/plugins/types#url
-[cha]: /docs/plugins/types#cha
+[stat]: ./types.md#stat
 [error]: /docs/plugins/types#error

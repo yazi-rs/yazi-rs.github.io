@@ -121,7 +121,7 @@ Strips the prefix of `base`.
 | ------ | ------------------ |
 | `self` | `Self`             |
 | `base` | `Self` \| `string` |
-| Return | `Path`             |
+| Return | `Path?`            |
 
 ### `__eq(self, other)` {#url.\_\_eq}
 
@@ -150,7 +150,7 @@ Concatenate the URL with `other`.
 | ------- | -------- |
 | `self`  | `Self`   |
 | `other` | `string` |
-| Return  | `Self`   |
+| Return  | `string` |
 
 ### `__new(value)` {#url.\_\_new}
 
@@ -245,7 +245,7 @@ Strips the prefix of `base`.
 | ------ | ------------------ |
 | `self` | `Self`             |
 | `base` | `Self` \| `string` |
-| Return | `Self`             |
+| Return | `Self?`            |
 
 ### `__eq(self, other)` {#path.\_\_eq}
 
@@ -274,11 +274,11 @@ Concatenate the path with `other`.
 | ------- | -------- |
 | `self`  | `Self`   |
 | `other` | `string` |
-| Return  | `Self`   |
+| Return  | `string` |
 
 ## Spec {#spec}
 
-The specification of a [`Url`](#url). Use `url.spec` to inspect the URL's kind and provider information.
+Specification of a [`Url`](#url). Use `url.spec` to inspect the URL's kind and provider information.
 
 ### `kind` {#spec.kind}
 
@@ -306,25 +306,25 @@ Domain of the URL.
 
 ### `is_regular` {#spec.is_regular}
 
-Whether the URL represents a regular file.
+Whether the URL has the `regular` kind.
 
 |      |           |
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_search` {#spec.is_search}
+### `is_view` {#spec.is_view}
 
-Whether the URL is a search result.
+Whether the URL represents a virtual filesystem view, such as search results.
 
 |      |           |
 | ---- | --------- |
 | Type | `boolean` |
 
-## Cha {#cha}
+## Stat {#stat}
 
-One file's characteristics.
+File metadata.
 
-### `is_dir` {#cha.is_dir}
+### `is_dir` {#stat.is_dir}
 
 Whether the file is a directory.
 
@@ -332,7 +332,7 @@ Whether the file is a directory.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_hidden` {#cha.is_hidden}
+### `is_hidden` {#stat.is_hidden}
 
 Whether the file is hidden.
 
@@ -340,7 +340,7 @@ Whether the file is hidden.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_link` {#cha.is_link}
+### `is_link` {#stat.is_link}
 
 Whether the file is a symlink.
 
@@ -348,7 +348,7 @@ Whether the file is a symlink.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_orphan` {#cha.is_orphan}
+### `is_orphan` {#stat.is_orphan}
 
 Whether the file is a bad symlink, which points to a non-existent file.
 
@@ -356,15 +356,15 @@ Whether the file is a bad symlink, which points to a non-existent file.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_dummy` {#cha.is_dummy}
+### `is_dummy` {#stat.is_dummy}
 
-Whether the file is dummy, which fails to load complete metadata. It could be due to the file system not supporting it, such as FUSE.
+Whether the file is dummy, which fails to load complete metadata. It could be due to the filesystem not supporting it, such as FUSE.
 
 |      |           |
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_block` {#cha.is_block}
+### `is_block` {#stat.is_block}
 
 Whether the file is a block device.
 
@@ -372,7 +372,7 @@ Whether the file is a block device.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_char` {#cha.is_char}
+### `is_char` {#stat.is_char}
 
 Whether the file is a character device.
 
@@ -380,7 +380,7 @@ Whether the file is a character device.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_fifo` {#cha.is_fifo}
+### `is_fifo` {#stat.is_fifo}
 
 Whether the file is a FIFO.
 
@@ -388,7 +388,7 @@ Whether the file is a FIFO.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_sock` {#cha.is_sock}
+### `is_sock` {#stat.is_sock}
 
 Whether the file is a socket.
 
@@ -396,7 +396,7 @@ Whether the file is a socket.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_exec` {#cha.is_exec}
+### `is_exec` {#stat.is_exec}
 
 Whether the file is executable.
 
@@ -404,7 +404,7 @@ Whether the file is executable.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `is_sticky` {#cha.is_sticky}
+### `is_sticky` {#stat.is_sticky}
 
 Whether the file has the sticky bit set.
 
@@ -412,7 +412,7 @@ Whether the file has the sticky bit set.
 | ---- | --------- |
 | Type | `boolean` |
 
-### `len` {#cha.len}
+### `len` {#stat.len}
 
 Length of the file in bytes.
 
@@ -422,31 +422,31 @@ If you want to get the size of a directory, use [`size()`](/docs/plugins/context
 | ---- | --------- |
 | Type | `integer` |
 
-### `atime` {#cha.atime}
+### `atime` {#stat.atime}
 
-Accessed time of the file in Unix timestamp.
-
-|      |         |
-| ---- | ------- |
-| Type | `Time?` |
-
-### `btime` {#cha.btime}
-
-Birth time of the file in Unix timestamp.
+Last access `Time`, if available.
 
 |      |         |
 | ---- | ------- |
 | Type | `Time?` |
 
-### `mtime` {#cha.mtime}
+### `btime` {#stat.btime}
 
-Modified time of the file in Unix timestamp.
+Creation time `Time`, if available.
 
 |      |         |
 | ---- | ------- |
 | Type | `Time?` |
 
-### `uid` {#cha.uid}
+### `mtime` {#stat.mtime}
+
+Last modification `Time`, if available.
+
+|      |         |
+| ---- | ------- |
+| Type | `Time?` |
+
+### `uid` {#stat.uid}
 
 User id of the file.
 
@@ -455,7 +455,7 @@ User id of the file.
 | Type      | `integer?`             |
 | Available | Unix-like systems only |
 
-### `gid` {#cha.gid}
+### `gid` {#stat.gid}
 
 Group id of the file.
 
@@ -464,7 +464,7 @@ Group id of the file.
 | Type      | `integer?`             |
 | Available | Unix-like systems only |
 
-### `nlink` {#cha.nlink}
+### `nlink` {#stat.nlink}
 
 Number of hard links to the file.
 
@@ -473,7 +473,7 @@ Number of hard links to the file.
 | Type      | `integer?`             |
 | Available | Unix-like systems only |
 
-### `perm(self)` {#cha.perm}
+### `perm(self)` {#stat.perm}
 
 Unix permission representation, such as `drwxr-xr-x`.
 
@@ -484,7 +484,7 @@ Unix permission representation, such as `drwxr-xr-x`.
 
 ## File {#file}
 
-A bare file without any context information. See also [`fs::File`](/docs/plugins/context#fs-file).
+Bare file without any context information. See also [`fs::File`](/docs/plugins/context#fs-file).
 
 ### `url` {#file.url}
 
@@ -494,17 +494,25 @@ URL of the file.
 | ---- | ----- |
 | Type | `Url` |
 
-### `cha` {#file.cha}
+### `stat` {#file.stat}
 
-[`Cha`](#cha) of the file.
+[`Stat`](#stat) of the file. For a symbolic link with an available target, this describes the target.
 
-|      |       |
-| ---- | ----- |
-| Type | `Cha` |
+|      |        |
+| ---- | ------ |
+| Type | `Stat` |
+
+### `lstat` {#file.lstat}
+
+[`Stat`](#stat) of the file without following symbolic links.
+
+|      |        |
+| ---- | ------ |
+| Type | `Stat` |
 
 ### `link_to` {#file.link_to}
 
-Path of the file points to, if it's a symlink.
+Path the symbolic link points to, if known.
 
 |      |         |
 | ---- | ------- |
@@ -512,11 +520,25 @@ Path of the file points to, if it's a symlink.
 
 ### `name` {#file.name}
 
-Name of the file.
+Filename.
 
-|      |          |
-| ---- | -------- |
-| Type | `string` |
+|      |           |
+| ---- | --------- |
+| Type | `string?` |
+
+## Time {#time}
+
+A point in time.
+
+### `format(self, format)` {#time.format}
+
+Format the time according to the given `format` string. See [strftime(3)](https://man7.org/linux/man-pages/man3/strftime.3.html) for details.
+
+| In/Out   | Type     |
+| -------- | -------- |
+| `self`   | `Self`   |
+| `format` | `string` |
+| Return   | `string` |
 
 ## Icon {#icon}
 
@@ -546,9 +568,9 @@ An error.
 
 Raw error code.
 
-|      |           |
-| ---- | --------- |
-| Type | `integer` |
+|      |            |
+| ---- | ---------- |
+| Type | `integer?` |
 
 ### `__tostring(self)` {#error.\_\_tostring}
 
@@ -567,7 +589,7 @@ Concatenate the error with `other`.
 | ------- | -------- |
 | `self`  | `Self`   |
 | `other` | `string` |
-| Return  | `Error`  |
+| Return  | `string` |
 
 ## Window {#window}
 

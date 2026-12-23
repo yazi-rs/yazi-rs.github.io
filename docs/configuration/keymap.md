@@ -39,7 +39,7 @@ append_keymap = [
 ]
 ```
 
-Or in another different style:
+The same bindings using TOML's array-of-tables syntax:
 
 ```toml
 [[mgr.prepend_keymap]]
@@ -58,7 +58,7 @@ run = [ "act1", "act2" ]
 desc = "Multiple actions with `c`"
 ```
 
-But keep in mind that you can only choose one of them, and it cannot be a combination of the two, as TOML language does not allow this:
+TOML allows both syntaxes in the same file, but does not allow defining the same key both ways:
 
 ```toml
 [mgr]
@@ -66,7 +66,7 @@ prepend_keymap = [
 	{ on = "<C-a>", run = "act1" },
 ]
 
-[[mgr.append_keymap]]
+[[mgr.prepend_keymap]]
 on  = [ "g", "b" ]
 run = "act2"
 ```
@@ -146,16 +146,16 @@ prepend_keymap = [
 
 ### `escape` {#mgr.escape}
 
-Cancel find, exit visual mode, clear selected, cancel filter, or cancel search.
+Cancel find, exit visual mode, clear selection, cancel filter, or leave the current view.
 
-| Argument/Option | Description       |
-| --------------- | ----------------- |
-| `--all`         | Do all the below. |
-| `--find`        | Cancel find.      |
-| `--visual`      | Exit visual mode. |
-| `--select`      | Clear selected.   |
-| `--filter`      | Cancel filter.    |
-| `--search`      | Cancel search.    |
+| Argument/Option | Description             |
+| --------------- | ----------------------- |
+| `--all`         | Do all the below.       |
+| `--find`        | Cancel find.            |
+| `--visual`      | Exit visual mode.       |
+| `--select`      | Clear selected.         |
+| `--filter`      | Cancel filter.          |
+| `--view`        | Leave the current view. |
 
 Automatically determine the operation by default, and it will only execute the selected operation after specifying the option; multiple options can be stacked.
 
@@ -221,7 +221,7 @@ Change the current directory.
 
 | Argument/Option | Description                             |
 | --------------- | --------------------------------------- |
-| `[url]`         | The URL to change to.                   |
+| `[url]`         | URL to change to.                       |
 | `--interactive` | Use an interactive UI to input the URL. |
 
 You can add your own `g` series keys to achieve a simple bookmark feature:
@@ -264,9 +264,9 @@ Hover over the specified file.
 
 If the file is not in the current directory, it will change the current directory to the file's parent.
 
-| Argument/Option | Description        |
-| --------------- | ------------------ |
-| `[url]`         | The URL to reveal. |
+| Argument/Option | Description    |
+| --------------- | -------------- |
+| `[url]`         | URL to reveal. |
 
 ### `toggle` {#mgr.toggle}
 
@@ -372,7 +372,7 @@ Create a file or directory. Ends with `/` (Unix) or `\` (Windows) for directorie
 
 ### `rename` {#mgr.rename}
 
-Rename a file or directory, or bulk rename if multiple files are selected (`$EDITOR` is used to edit the filenames by default, see [Specify a different editor for bulk renaming](/docs/tips#bulk-editor) for details).
+Rename a file or directory, or bulk rename if one or more items are selected (`$EDITOR` is used to edit the filenames by default, see [Specify a different editor for bulk renaming](/docs/tips#bulk-editor) for details).
 
 - `--hovered`: Always rename the hovered file regardless of the selection state.
 - `--force`: Overwrite the destination file directly if it exists, without showing the confirmation dialog.
@@ -402,14 +402,14 @@ Copy the URL of files or directories that are selected or hovered on.
 
 `[what]` can be one of the following values:
 
-| Value                | Description                             |
-| -------------------- | --------------------------------------- |
-| `"path"`             | Path of the file.                       |
-| `"url"`              | URL of the file.                        |
-| `"dirpath"`          | Path of the parent directory.           |
-| `"dirurl"`           | URL of the parent directory.            |
-| `"filename"`         | Name of the file.                       |
-| `"name_without_ext"` | Name of the file without the extension. |
+| Value                | Description                 |
+| -------------------- | --------------------------- |
+| `"path"`             | File path.                  |
+| `"url"`              | File URL.                   |
+| `"dirpath"`          | Parent directory path.      |
+| `"dirurl"`           | Parent directory URL.       |
+| `"filename"`         | Filename.                   |
+| `"name_without_ext"` | Filename without extension. |
 
 `--separator` can be one of the following values:
 
@@ -463,7 +463,7 @@ on = "d"
 desc = "Trash selected files"
 ```
 
-For complex shell scripts, you can use TOML's basic strings (`'''` or `"""`) to write them in multiple lines, as demonstrated in [this tip](/docs/tips#email-selected-files).
+To write a shell script across multiple lines, use a TOML multiline literal string (`'''`) or multiline basic string (`"""`). See [this example](/docs/tips#email-selected-files).
 
 ### `hidden` {#mgr.hidden}
 
@@ -485,44 +485,17 @@ Set the [line mode](/docs/configuration/yazi#mgr.linemode).
 | `"size"`        | Display the size in bytes of the file. Note that currently directory sizes are only evaluated when [`sort_by = "size"`](/docs/configuration/yazi#mgr.sort_by), and this might change in the future. |
 | `"btime"`       | Display the birth time of the file.                                                                                                                                                                 |
 | `"mtime"`       | Display the last modified time of the file.                                                                                                                                                         |
+| `"added"`       | Display the date added when available.                                                                                                                                                              |
 | `"permissions"` | Display the permissions of the file, only available on Unix-like systems.                                                                                                                           |
 | `"owner"`       | Display the owner of the file, only available on Unix-like systems.                                                                                                                                 |
 
-### `search` {#mgr.search}
-
-| Argument/Option | Description                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------------- |
-| `--via`         | Search engine, available values: [`fd`][fd], [`rg`][rg], and [`rga`][rga]                         |
-| `--args`        | Additional arguments passed to the specified engine, for example `search --via=fd --args='-e -H'` |
-
-You can search with an empty keyword (`""`) via `fd` to achieve flat view.
-
-<details>
-  <summary>Demonstrate flat view</summary>
-	<p>Original post: https://github.com/sxyazi/yazi/issues/676#issuecomment-1943494129</p>
-	<video src="https://github.com/sxyazi/yazi/assets/17523360/d2c9df9b-b7ef-41ec-889f-26b2f1117cd0" width="100%" controls muted></video>
-</details>
-
-Or bind a key to the `search_do` action to quickly switch to the flat view:
-
-```toml
-[[mgr.prepend_keymap]]
-on   = [ "g", "f" ]
-run  = 'search_do --via=fd --args="-d 3"'
-desc = "Switch to the flat view with a max depth of 3"
-```
-
-[fd]: https://github.com/sharkdp/fd
-[rg]: https://github.com/BurntSushi/ripgrep
-[rga]: https://github.com/phiresky/ripgrep-all
-
 ### `find` {#mgr.find}
 
-Find files in the current working directory interactively and incrementally.
+Find matches in the current file list.
 
 | Argument/Option | Description                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `--previous`    | Find for the previous occurrence.                                                                                        |
+| `--previous`    | Find a match by moving backward.                                                                                         |
 | `--smart`       | Use smart-case when finding, i.e. case-sensitive if the query contains uppercase characters, otherwise case-insensitive. |
 | `--insensitive` | Use case-insensitive find.                                                                                               |
 
@@ -547,9 +520,10 @@ Move the cursor to the next or previous occurrence.
   - `"none"`: Don't sort.
   - `"mtime"`: Sort by last modified time.
   - `"btime"`: Sort by birth time.
-  - `"extension"`: Sort by file extension.
-  - `"alphabetical"`: Sort alphabetically, e.g. `1.md` < `10.md` < `2.md`
+  - `"added"`: Sort by date added when available. In the trash, this is when the item was moved there.
+  - `"lexical"`: Sort lexicographically, e.g. `1.md` < `10.md` < `2.md`
   - `"natural"`: Sort naturally, e.g. `1.md` < `2.md` < `10.md`
+  - `"extension"`: Sort by file extension.
   - `"size"`: Sort by file size.
   - `"random"`: Sort randomly.
 - `--reverse`: Display files in reverse order. `--reverse` or `--reverse=yes` to enable, `--reverse=no` to disable.
@@ -582,9 +556,9 @@ If you want to close the current tab, use the [`close`](/docs/configuration/keym
 
 ### `tab_swap` {#mgr.tab_swap}
 
-| Argument/Option | Description                                                                                                                          |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `[n]`           | Swap the current tab with the tab at position `n`, where negative values move the tab forward, and positive values move it backward. |
+| Argument/Option | Description                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `[n]`           | Swap the current tab with the tab `n` positions away. Negative values move it left; positive values move it right. |
 
 ### `help` {#mgr.help}
 
@@ -735,7 +709,9 @@ Cancel input.
 
 ### `escape` {#input.escape}
 
-Go back the normal mode, or cancel input.
+Return to normal mode from insert or replace mode.
+
+In normal mode, cancel a pending editing operation or close the input prompt if none is pending.
 
 ### `move` {#input.move}
 

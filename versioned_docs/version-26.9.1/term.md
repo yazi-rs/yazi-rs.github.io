@@ -21,7 +21,7 @@ Yazi adopts a layered architectural design, with each layer having clear respons
 - `cmp`: Auto-completion component used to provide suggestions for file names, paths, etc.
 - `help`: Help menu used to display the list of available key bindings for different layers along with their descriptions.
 
-## File System
+## Filesystem {#filesystem}
 
 - `url`: Uniform resource locator of a file.
 - `cha`: Metadata of a file.
@@ -46,7 +46,7 @@ Yazi adopts a layered architectural design, with each layer having clear respons
 - `cx`: Synchronous context state.
 - `rt`: Runtime information, such as user terminal emulator properties and global user preferences.
 - `th`: Theme system configuration.
-- `fs`: File system API.
+- `fs`: Filesystem API.
 - `ui`: Layout system.
 - `ya`: Utility API, including functions for system time, debugging, shell commands, etc.
 - `ps`: Publish-subscribe system/data distribution service.

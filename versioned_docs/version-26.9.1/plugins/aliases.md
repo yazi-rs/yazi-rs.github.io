@@ -7,7 +7,7 @@ description: Learn how to use Yazi's Lua API.
 
 ## Origin {#origin}
 
-A set of constants representing the origin of a position.
+Set of constants representing the origin of a position.
 
 |       |                                                                                                                                          |
 | ----- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -15,7 +15,7 @@ A set of constants representing the origin of a position.
 
 ## Sendable {#sendable}
 
-A value that can be sent across threads. See [Sendable value](/docs/plugins/overview#sendable) for more details.
+Value that can be sent across threads. See [Sendable value](/docs/plugins/overview#sendable) for more details.
 
 |       |                                                                                   |
 | ----- | --------------------------------------------------------------------------------- |
@@ -23,7 +23,7 @@ A value that can be sent across threads. See [Sendable value](/docs/plugins/over
 
 ## Renderable {#renderable}
 
-An element that can be rendered.
+Element that can be rendered.
 
 |       |                                                                                  |
 | ----- | -------------------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ An element that can be rendered.
 
 ## AsPos {#as-pos}
 
-A value that can be covariantly treated as a [`Pos`](/docs/plugins/layout#pos).
+Value that can be covariantly treated as a [`Pos`](/docs/plugins/layout#pos).
 
 |       |                                                                                |
 | ----- | ------------------------------------------------------------------------------ |
@@ -39,7 +39,7 @@ A value that can be covariantly treated as a [`Pos`](/docs/plugins/layout#pos).
 
 ## AsSpan {#as-span}
 
-A value that can be covariantly treated as a [`Span`](/docs/plugins/layout#span).
+Value that can be covariantly treated as a [`Span`](/docs/plugins/layout#span).
 
 |       |                    |
 | ----- | ------------------ |
@@ -47,7 +47,7 @@ A value that can be covariantly treated as a [`Span`](/docs/plugins/layout#span)
 
 ## AsLine {#as-line}
 
-A value that can be covariantly treated as a [`Line`](/docs/plugins/layout#line).
+Value that can be covariantly treated as a [`Line`](/docs/plugins/layout#line).
 
 |       |                                                          |
 | ----- | -------------------------------------------------------- |
@@ -55,7 +55,7 @@ A value that can be covariantly treated as a [`Line`](/docs/plugins/layout#line)
 
 ## AsText {#as-text}
 
-A value that can be covariantly treated as a [`Text`](/docs/plugins/layout#text).
+Value that can be covariantly treated as a [`Text`](/docs/plugins/layout#text).
 
 |       |                                                          |
 | ----- | -------------------------------------------------------- |
@@ -63,7 +63,7 @@ A value that can be covariantly treated as a [`Text`](/docs/plugins/layout#text)
 
 ## AsColor {#as-color}
 
-A set of constants representing colors.
+Set of constants representing colors.
 
 |       |                                                                                                                                                                                                                                                                     |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

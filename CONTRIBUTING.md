@@ -6,8 +6,8 @@ Thank you for helping improve the documentation!
 
 The documentation has two versions:
 
-- The newest release in `/versioned_docs/version-*/`.
-- The nightly documentation in `/docs/`.
+- Newest release in `/versioned_docs/version-*/`.
+- Nightly documentation in `/docs/`.
 
 ## Pull requests
 

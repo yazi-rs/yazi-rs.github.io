@@ -7,20 +7,21 @@ description: Learn how to configure Yazi.
 
 # Configuration
 
-There are three configuration files for Yazi:
+Yazi uses four TOML configuration files:
 
 - [`yazi.toml`](/docs/configuration/yazi) - General configuration.
 - [`keymap.toml`](/docs/configuration/keymap) - Keybindings configuration.
 - [`theme.toml`](/docs/configuration/theme) - Color scheme configuration.
+- [`vfs.toml`](./vfs.md) - Virtual filesystem providers.
 
 You can find the default configuration files on the **_`shipped`_** tag, [https://github.com/sxyazi/yazi/tree/**_shipped_**/yazi-config/preset](https://github.com/sxyazi/yazi/tree/shipped/yazi-config/preset).
 
-To override any of the defaults, begin by creating the corresponding file (from the directory linked above) to:
+To override defaults, create the corresponding file in your configuration directory:
 
 - `~/.config/yazi/` on Unix-like systems.
 - `%AppData%\yazi\config\` on Windows.
 
-For example, to change the visible status of hidden files, start by creating a `yazi.toml` file to:
+For example, to show hidden files, create `yazi.toml` at:
 
 - `~/.config/yazi/yazi.toml` on Unix-like systems.
 - `%AppData%\yazi\config\yazi.toml` on Windows.
@@ -47,7 +48,7 @@ keymap = [
 ]
 ```
 
-And instead want to customize your keys upon the default, you can use `prepend_*` or `append_*` directories to prepend or append them to the default (See [keymap.toml](/docs/configuration/keymap) for details):
+To add bindings without replacing the full default keymap, use `prepend_keymap` or `append_keymap`. See [keymap.toml](./keymap.md) for details:
 
 ```toml
 # keymap.toml
@@ -60,7 +61,7 @@ append_keymap = [
 ]
 ```
 
-They are also available for open, icon, previewer, and preloader rules.
+Open, icon, fetcher, spotter, previewer, and preloader rules also support prepending and appending.
 
 ## Custom config directory {#custom-directory}
 

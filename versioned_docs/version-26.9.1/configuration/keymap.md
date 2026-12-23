@@ -39,7 +39,7 @@ append_keymap = [
 ]
 ```
 
-Or in another different style:
+The same bindings using TOML's array-of-tables syntax:
 
 ```toml
 [[mgr.prepend_keymap]]
@@ -58,7 +58,7 @@ run = [ "act1", "act2" ]
 desc = "Multiple actions with `c`"
 ```
 
-But keep in mind that you can only choose one of them, and it cannot be a combination of the two, as TOML language does not allow this:
+TOML allows both syntaxes in the same file, but does not allow defining the same key both ways:
 
 ```toml
 [mgr]
@@ -66,7 +66,7 @@ prepend_keymap = [
 	{ on = "<C-a>", run = "act1" },
 ]
 
-[[mgr.append_keymap]]
+[[mgr.prepend_keymap]]
 on  = [ "g", "b" ]
 run = "act2"
 ```
@@ -221,7 +221,7 @@ Change the current directory.
 
 | Argument/Option | Description                             |
 | --------------- | --------------------------------------- |
-| `[url]`         | The URL to change to.                   |
+| `[url]`         | URL to change to.                       |
 | `--interactive` | Use an interactive UI to input the URL. |
 
 You can add your own `g` series keys to achieve a simple bookmark feature:
@@ -264,9 +264,9 @@ Hover over the specified file.
 
 If the file is not in the current directory, it will change the current directory to the file's parent.
 
-| Argument/Option | Description        |
-| --------------- | ------------------ |
-| `[url]`         | The URL to reveal. |
+| Argument/Option | Description    |
+| --------------- | -------------- |
+| `[url]`         | URL to reveal. |
 
 ### `toggle` {#mgr.toggle}
 
@@ -372,7 +372,7 @@ Create a file or directory. Ends with `/` (Unix) or `\` (Windows) for directorie
 
 ### `rename` {#mgr.rename}
 
-Rename a file or directory, or bulk rename if multiple files are selected (`$EDITOR` is used to edit the filenames by default, see [Specify a different editor for bulk renaming](/docs/tips#bulk-editor) for details).
+Rename a file or directory, or bulk rename if one or more items are selected (`$EDITOR` is used to edit the filenames by default, see [Specify a different editor for bulk renaming](/docs/tips#bulk-editor) for details).
 
 - `--hovered`: Always rename the hovered file regardless of the selection state.
 - `--force`: Overwrite the destination file directly if it exists, without showing the confirmation dialog.
@@ -402,14 +402,14 @@ Copy the URL of files or directories that are selected or hovered on.
 
 `[what]` can be one of the following values:
 
-| Value                | Description                             |
-| -------------------- | --------------------------------------- |
-| `"path"`             | Path of the file.                       |
-| `"url"`              | URL of the file.                        |
-| `"dirpath"`          | Path of the parent directory.           |
-| `"dirurl"`           | URL of the parent directory.            |
-| `"filename"`         | Name of the file.                       |
-| `"name_without_ext"` | Name of the file without the extension. |
+| Value                | Description                 |
+| -------------------- | --------------------------- |
+| `"path"`             | File path.                  |
+| `"url"`              | File URL.                   |
+| `"dirpath"`          | Parent directory path.      |
+| `"dirurl"`           | Parent directory URL.       |
+| `"filename"`         | Filename.                   |
+| `"name_without_ext"` | Filename without extension. |
 
 `--separator` can be one of the following values:
 
@@ -463,7 +463,7 @@ on = "d"
 desc = "Trash selected files"
 ```
 
-For complex shell scripts, you can use TOML's basic strings (`'''` or `"""`) to write them in multiple lines, as demonstrated in [this tip](/docs/tips#email-selected-files).
+To write a shell script across multiple lines, use a TOML multiline literal string (`'''`) or multiline basic string (`"""`). See [this example](/docs/tips#email-selected-files).
 
 ### `hidden` {#mgr.hidden}
 
@@ -522,7 +522,7 @@ Find files in the current working directory interactively and incrementally.
 
 | Argument/Option | Description                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `--previous`    | Find for the previous occurrence.                                                                                        |
+| `--previous`    | Find a match by moving backward.                                                                                         |
 | `--smart`       | Use smart-case when finding, i.e. case-sensitive if the query contains uppercase characters, otherwise case-insensitive. |
 | `--insensitive` | Use case-insensitive find.                                                                                               |
 
@@ -582,9 +582,9 @@ If you want to close the current tab, use the [`close`](/docs/configuration/keym
 
 ### `tab_swap` {#mgr.tab_swap}
 
-| Argument/Option | Description                                                                                                                          |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `[n]`           | Swap the current tab with the tab at position `n`, where negative values move the tab forward, and positive values move it backward. |
+| Argument/Option | Description                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `[n]`           | Swap the current tab with the tab `n` positions away. Negative values move it left; positive values move it right. |
 
 ### `help` {#mgr.help}
 
@@ -735,7 +735,9 @@ Cancel input.
 
 ### `escape` {#input.escape}
 
-Go back the normal mode, or cancel input.
+Return to normal mode from insert or replace mode.
+
+In normal mode, cancel a pending editing operation or close the input prompt if none is pending.
 
 ### `move` {#input.move}
 

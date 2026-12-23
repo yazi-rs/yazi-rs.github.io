@@ -49,8 +49,7 @@ const config: Config = {
 	],
 
 	themeConfig: {
-		// Replace with your project's social card
-		image: "webp/docusaurus-social-card.wbep",
+		image: "images/logo.png",
 		navbar: {
 			title: "Yazi",
 			logo: {
@@ -136,8 +135,7 @@ const config: Config = {
 		announcementBar: {
 			id: "improve-docs",
 			content:
-				`🙏 Please help us improve docs: If you find any errors, don't hesitate to click the "Edit this page" link at bottom.
-If you want to contribute, please check out <a target="_blank" href="https://github.com/yazi-rs/yazi-rs.github.io/issues/70">the Tracker issue</a>.`,
+				`🙏 Found an error? Use "Edit this page" at the bottom. See the <a target="_blank" rel="noopener noreferrer" href="https://github.com/yazi-rs/yazi-rs.github.io/issues/70">documentation tracker</a> for other ways to help.`,
 		},
 	} satisfies Preset.ThemeConfig,
 

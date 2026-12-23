@@ -121,7 +121,7 @@ Strips the prefix of `base`.
 | ------ | ------------------ |
 | `self` | `Self`             |
 | `base` | `Self` \| `string` |
-| Return | `Path`             |
+| Return | `Path?`            |
 
 ### `__eq(self, other)` {#url.\_\_eq}
 
@@ -150,7 +150,7 @@ Concatenate the URL with `other`.
 | ------- | -------- |
 | `self`  | `Self`   |
 | `other` | `string` |
-| Return  | `Self`   |
+| Return  | `string` |
 
 ### `__new(value)` {#url.\_\_new}
 
@@ -245,7 +245,7 @@ Strips the prefix of `base`.
 | ------ | ------------------ |
 | `self` | `Self`             |
 | `base` | `Self` \| `string` |
-| Return | `Self`             |
+| Return | `Self?`            |
 
 ### `__eq(self, other)` {#path.\_\_eq}
 
@@ -274,11 +274,11 @@ Concatenate the path with `other`.
 | ------- | -------- |
 | `self`  | `Self`   |
 | `other` | `string` |
-| Return  | `Self`   |
+| Return  | `string` |
 
 ## Spec {#spec}
 
-The specification of a [`Url`](#url). Use `url.spec` to inspect the URL's kind and provider information.
+Specification of a [`Url`](#url). Use `url.spec` to inspect the URL's kind and provider information.
 
 ### `kind` {#spec.kind}
 
@@ -306,7 +306,7 @@ Domain of the URL.
 
 ### `is_regular` {#spec.is_regular}
 
-Whether the URL represents a regular file.
+Whether the URL has the `regular` kind.
 
 |      |           |
 | ---- | --------- |
@@ -358,7 +358,7 @@ Whether the file is a bad symlink, which points to a non-existent file.
 
 ### `is_dummy` {#cha.is_dummy}
 
-Whether the file is dummy, which fails to load complete metadata. It could be due to the file system not supporting it, such as FUSE.
+Whether the file is dummy, which fails to load complete metadata. It could be due to the filesystem not supporting it, such as FUSE.
 
 |      |           |
 | ---- | --------- |
@@ -424,27 +424,27 @@ If you want to get the size of a directory, use [`size()`](/docs/plugins/context
 
 ### `atime` {#cha.atime}
 
-Accessed time of the file in Unix timestamp.
+Last access time in Unix seconds, if available.
 
-|      |            |
-| ---- | ---------- |
-| Type | `integer?` |
+|      |           |
+| ---- | --------- |
+| Type | `number?` |
 
 ### `btime` {#cha.btime}
 
-Birth time of the file in Unix timestamp.
+Creation time in Unix seconds, if available.
 
-|      |            |
-| ---- | ---------- |
-| Type | `integer?` |
+|      |           |
+| ---- | --------- |
+| Type | `number?` |
 
 ### `mtime` {#cha.mtime}
 
-Modified time of the file in Unix timestamp.
+Last modification time in Unix seconds, if available.
 
-|      |            |
-| ---- | ---------- |
-| Type | `integer?` |
+|      |           |
+| ---- | --------- |
+| Type | `number?` |
 
 ### `uid` {#cha.uid}
 
@@ -484,7 +484,7 @@ Unix permission representation, such as `drwxr-xr-x`.
 
 ## File {#file}
 
-A bare file without any context information. See also [`fs::File`](/docs/plugins/context#fs-file).
+Bare file without any context information. See also [`fs::File`](/docs/plugins/context#fs-file).
 
 ### `url` {#file.url}
 
@@ -504,7 +504,7 @@ URL of the file.
 
 ### `link_to` {#file.link_to}
 
-Path of the file points to, if it's a symlink.
+Path the symbolic link points to, if known.
 
 |      |         |
 | ---- | ------- |
@@ -512,11 +512,11 @@ Path of the file points to, if it's a symlink.
 
 ### `name` {#file.name}
 
-Name of the file.
+Filename.
 
-|      |          |
-| ---- | -------- |
-| Type | `string` |
+|      |           |
+| ---- | --------- |
+| Type | `string?` |
 
 ## Icon {#icon}
 
@@ -546,9 +546,9 @@ An error.
 
 Raw error code.
 
-|      |           |
-| ---- | --------- |
-| Type | `integer` |
+|      |            |
+| ---- | ---------- |
+| Type | `integer?` |
 
 ### `__tostring(self)` {#error.\_\_tostring}
 
@@ -567,7 +567,7 @@ Concatenate the error with `other`.
 | ------- | -------- |
 | `self`  | `Self`   |
 | `other` | `string` |
-| Return  | `Error`  |
+| Return  | `string` |
 
 ## Window {#window}
 

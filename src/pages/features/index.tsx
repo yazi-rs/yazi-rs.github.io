@@ -6,7 +6,7 @@ const features: CardProps[] = [
 	{
 		title: "Scrollable Preview",
 		video: "/videos/scrollable-preview.mp4",
-		description: "Preview various types of files, and scroll the content of file while previewing.",
+		description: "Preview many file types and scroll through their contents.",
 	},
 	{
 		title: "Visual Mode & Bulk Rename",
@@ -32,13 +32,12 @@ const features: CardProps[] = [
 	{
 		title: "Incremental Find",
 		video: "/videos/incremental-find.mp4",
-		description:
-			"Find files incrementally in real-time, with the current position and number of all matches displayed.",
+		description: "Find files as you type and see your current position and total matches.",
 	},
 	{
 		title: "Search",
 		video: "/videos/search.mp4",
-		description: "Search by name using fd, by content using rg, and perform arbitrary operations on the results.",
+		description: "Search by name with fd or by content with rg, then run file actions on matching files.",
 	},
 ]
 

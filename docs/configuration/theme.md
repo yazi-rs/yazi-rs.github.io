@@ -75,7 +75,7 @@ Flavor name used in light mode, e.g. `"gruvbox"`.
 
 ### `overall` {#app.overall}
 
-The app's overall style.
+Overall app style.
 
 Only the `bg` property is available to set the terminal background color, which requires your terminal to support OSC 11, for example:
 
@@ -523,7 +523,7 @@ List style, which is the style of the list of items below the content.
 
 ### `btn_yes` {#confirm.btn_yes}
 
-The style of the yes button.
+Style of the yes button.
 
 |      |                         |
 | ---- | ----------------------- |
@@ -531,7 +531,7 @@ The style of the yes button.
 
 ### `btn_no` {#confirm.btn_no}
 
-The style of the no button.
+Style of the no button.
 
 |      |                         |
 | ---- | ----------------------- |
@@ -572,7 +572,7 @@ Title style.
 
 ### `tbl_col` {#spot.tbl_col}
 
-The style of the selected column in the table.
+Style of the selected table column.
 
 |      |                         |
 | ---- | ----------------------- |
@@ -580,7 +580,7 @@ The style of the selected column in the table.
 
 ### `tbl_cell` {#spot.tbl_cell}
 
-The style of the selected cell in the table.
+Style of the selected table cell.
 
 |      |                         |
 | ---- | ----------------------- |
@@ -803,7 +803,7 @@ rules = [
 ]
 ```
 
-Each rule supports complete [Style properties](#types.style). There are two special rule:
+Each rule supports complete [Style properties](#types.style). Two glob patterns have special meanings:
 
 - `url = "*"` matches all files.
 - `url = "*/"` matches all directories.

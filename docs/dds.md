@@ -59,7 +59,7 @@ yazi --client-id "$MY_UNIQUE_ID"
 ya pub-to "$MY_UNIQUE_ID" my-event --str "Hello world!"
 ```
 
-For greater convenience in integrating within the command-line environment, they support two body formats:
+Both commands support three body formats:
 
 - String: a straightforward format, suitable for most scenarios, without the need for additional tools for encoding
 - List: An array of strings, it is useful for carrying a file list to the message
@@ -94,6 +94,16 @@ For example:
 ya emit-to "$YAZI_ID" cd /tmp
 ```
 
+### `ya exec` {#ya-exec}
+
+Unlike `ya emit`, `ya exec` waits for the action to finish and prints its return value.
+
+For example, run this in a Yazi subshell to get the active tab's working directory:
+
+```sh
+ya exec lua cx.active.current.cwd
+```
+
 ### Real-time `stdout` reporting {#stdout-reporting}
 
 You can specify the `--local-events` and `--remote-events` options when starting Yazi:
@@ -116,12 +126,12 @@ cd,0,100,{"tab":0,"url":"/root/Downloads"}
 
 One payload per line, each payload contains the following fields separated by commas:
 
-| Field    | Description                                                                                       |
-| -------- | ------------------------------------------------------------------------------------------------- |
-| kind     | The kind of the message                                                                           |
-| receiver | The remote instance ID that receives the message; if it's `0`, broadcasts to all remote instances |
-| sender   | The sender of the message                                                                         |
-| body     | The body of the message, which is a JSON string                                                   |
+| Field    | Description                                                          |
+| -------- | -------------------------------------------------------------------- |
+| kind     | Message kind                                                         |
+| receiver | Receiving remote instance ID; `0` broadcasts to all remote instances |
+| sender   | Message sender                                                       |
+| body     | Message body (JSON string)                                           |
 
 This provides the ability to report Yazi's internal events in real-time, which is useful for external tool integration (such as Neovim), as they will be able to subscribe to the events triggered by the user behavior.
 
@@ -133,7 +143,8 @@ This provides the ability to report Yazi's internal events in real-time, which i
 
 ```lua
 {
-	tab = 0
+	tab = 0,
+	url = Url("/root/Downloads")
 }
 ```
 
@@ -218,16 +229,10 @@ rename,0,1711957878076791,{"tab":0,"from":"/root/foo.txt","to":"/root/bar.txt"}
 `sub()` / `sub_remote()` callback body:
 
 ```lua
--- Since `Iterator` implementing `__pairs()`,
--- you can iterate over all URL pairs using `pairs(body)`
-Iterator {
-	__len = function(self)
-		-- Returns the number of files changed
-	end,
-	__pairs = function(self)
-		-- Returns (Url("/path/from.txt"), Url("/path/to.txt"))
-	end
-}
+-- The body is a table keyed by the old Url, with the new Url as its value.
+for from, to in pairs(body) do
+	ya.dbg(from, to)
+end
 ```
 
 `--local-events` stdout payload:
@@ -462,13 +467,17 @@ Source code: https://github.com/sxyazi/yazi/blob/main/yazi-plugin/preset/plugins
 
 ### `session.lua` {#session.lua}
 
-This plugin provides cross-instance yank ability, which means you can yank files in one instance, and then paste them in another instance.
+The session plugin syncs state across Yazi instances.
 
-To enable it, add these lines to your `init.lua`, then restart _all_ Yazi instances to apply the changes:
+- `sync_yanked`: Yank files in one instance and paste them in another.
+- `sync_inputs`: Share input history across running instances.
+
+Add the options you want to enable to your `init.lua`, then restart all Yazi instances, for example:
 
 ```lua
 require("session"):setup {
 	sync_yanked = true,
+	sync_inputs = true,
 }
 ```
 

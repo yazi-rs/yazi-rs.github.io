@@ -26,9 +26,10 @@ File sorting method.
 - `"none"`: Don't sort.
 - `"mtime"`: Sort by last modified time.
 - `"btime"`: Sort by birth time.
-- `"extension"`: Sort by file extension.
-- `"alphabetical"`: Sort alphabetically, e.g. `1.md` < `10.md` < `2.md`
+- `"added"`: Sort by date added when available. In the trash, this is when the item was moved there.
+- `"lexical"`: Sort lexicographically, e.g. `1.md` < `10.md` < `2.md`
 - `"natural"`: Sort naturally, e.g. `1.md` < `2.md` < `10.md`
+- `"extension"`: Sort by file extension.
 - `"size"`: Sort by file size.
 - `"random"`: Sort randomly.
 
@@ -70,6 +71,7 @@ Line mode: display information associated with the file on the right side of the
 - `"size"`: Display the size in bytes of the file. Note that currently directory sizes are only evaluated when [`sort_by = "size"`](/docs/configuration/yazi#mgr.sort_by), and this might change in the future.
 - `"btime"`: Display the birth time of the file.
 - `"mtime"`: Display the last modified time of the file.
+- `"added"`: Display the date added when available.
 - `"permissions"`: Display the permissions of the file, only available on Unix-like systems.
 - `"owner"`: Display the owner of the file, only available on Unix-like systems.
 
@@ -114,7 +116,7 @@ Show the path that the symlink points to after the filename.
 
 ### `scrolloff` {#mgr.scrolloff}
 
-The number of files to keep above and below the cursor when moving through the file list.
+Number of files to keep above and below the cursor when moving through the file list.
 
 If the value is larger than half the screen height (e.g. `200`), the cursor will be centered.
 
@@ -143,7 +145,7 @@ Wrap long lines in the code preview.
 
 ### `tab_size` {#preview.tab_size}
 
-The width of a tab character (`\t`) in spaces.
+Tab character (`\t`) width in spaces.
 
 ### `max_width` {#preview.max_width}
 
@@ -159,7 +161,7 @@ This value is also used for preloading images; the larger it is, the larger the 
 
 ### `cache_dir` {#preview.cache_dir}
 
-The system cache directory is used by default, and the cached files will go away on a reboot automatically.
+By default, previews go in the system's temporary directory for automatic cleanup on reboot.
 
 If you want to make it more persistent, you can specify the cache directory manually as an absolute path.
 
@@ -173,7 +175,7 @@ See https://github.com/sxyazi/yazi/pull/1512 for more information.
 
 ### `image_filter` {#preview.image_filter}
 
-The filter used on image downscaling, available values:
+Filter used for image downscaling. Available values:
 
 - `"nearest"` - Nearest Neighbor
 - `"triangle"` - Linear Triangle
@@ -197,7 +199,7 @@ The larger value, the better image quality, but slower with more CPU consumption
 
 This is useful for solving [a bug of Überzug++ image size calculation](https://github.com/jstkdng/ueberzugpp/issues/122).
 
-If your monitor has a `2.0` scale factor, and is running on Wayland under Hyprland, you may need to set `ueberzug_scale: 0.5`, and adjust the value of `ueberzug_offset` according to your case, to offset this issue.
+If your monitor has a `2.0` scale factor, and is running on Wayland under Hyprland, you may need to set `ueberzug_scale = 0.5`, and adjust the value of `ueberzug_offset` according to your case, to offset this issue.
 
 ## [opener] {#opener}
 
@@ -304,10 +306,6 @@ Max concurrent preload tasks.
 
 Max concurrent processes.
 
-### `bizarre_retry` {#tasks.bizarre_retry}
-
-Maximum number of retries when a bizarre failure occurs.
-
 ### `suppress_preload` {#tasks.suppress_preload}
 
 Exclude the preload tasks created by the system from the task list, do not report their progress, and do not consider them on app exit confirming.
@@ -334,8 +332,8 @@ You can prepend or append new fetchers to the default `fetchers` under `[plugin]
 Here are the available options for a single rule:
 
 - `url`: Glob expression for file URL matching. Case-insensitive by default, prepend `\s` to make it sensitive.
+- `mime`: Glob expression for MIME-type matching.
 - `run`: Name of the Lua plugin to be run.
-- `if`: Run the fetcher only if the condition is met.
 - `prio`: Task scheduling priority. One of `high`, `normal` or `low`.
 - `group`: Group of the fetcher. Only the first matching fetcher in the same group will be run.
 
@@ -380,7 +378,7 @@ If you want to create your own previewer, see [Previewer API](/docs/plugins/over
 
 ### preloaders {#plugin.preloaders}
 
-You can prepend or append new preview rules to the default `preloaders` under `[plugin]` by `prepend_preloaders` and `append_preloaders`, see [Configuration mixing](/docs/configuration/overview#mixing) for details.
+You can prepend or append new preloader rules to the default `preloaders` under `[plugin]` by `prepend_preloaders` and `append_preloaders`, see [Configuration mixing](/docs/configuration/overview#mixing) for details.
 Here are the available options for a single rule:
 
 - `url` (String): Glob expression for file URL matching. Case-insensitive by default, prepend `\s` to make it sensitive.
@@ -451,10 +449,6 @@ Some inputs have special placeholders that will be replaced with actual content 
 - find_title: [String, String]
 
   It's a tuple of 2-element: first for [`find`](/docs/configuration/keymap/#mgr.find), second for `find --previous`.
-
-- search_title: String
-
-  - `{n}`: Name of the current [`search`](/docs/configuration/keymap/#mgr.search) engine.
 
 - shell_title: [String, String]
 

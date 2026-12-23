@@ -193,4 +193,4 @@ Returns whether the terminal is in light mode, or `nil` if the terminal doesn't 
 
 ## rt::Plugin {#rt-plugin}
 
-TODO
+Access configured plugin rules through `rt.plugin.fetchers`, `rt.plugin.spotters`, `rt.plugin.preloaders`, and `rt.plugin.previewers`. See [plugin configuration](../configuration/yazi.md#plugin) for how to set them.

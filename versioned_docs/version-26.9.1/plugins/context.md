@@ -11,7 +11,7 @@ You can access all states within [sync context](/docs/plugins/overview#sync-cont
 
 ### `active` {#cx.active}
 
-The active tab.
+Active tab.
 
 |      |                        |
 | ---- | ---------------------- |
@@ -19,7 +19,7 @@ The active tab.
 
 ### `tabs` {#cx.tabs}
 
-All of tabs.
+All tabs.
 
 |      |                          |
 | ---- | ------------------------ |
@@ -27,7 +27,7 @@ All of tabs.
 
 ### `tasks` {#cx.tasks}
 
-All of tasks.
+Background tasks.
 
 |      |                                |
 | ---- | ------------------------------ |
@@ -71,7 +71,7 @@ Whether in unset mode.
 
 ### `__tostring(self)` {#tab-mode.\_\_tostring}
 
-Converts the mode to string.
+Converts the mode to a string.
 
 | In/Out | Type     |
 | ------ | -------- |
@@ -140,7 +140,7 @@ Show hidden files. See [`show_hidden`](/docs/configuration/yazi#mgr.show_hidden)
 
 ## tab::Selected {#tab-selected}
 
-[File](/docs/plugins/types#file)s of the selected files.
+Selected [`File`](./types.md#file)s.
 
 ### `__len(self)` {#tab-selected.\_\_len}
 
@@ -174,7 +174,7 @@ Number of units to skip. The units largely depend on your previewer, such as lin
 
 ### `folder` {#tab-preview.folder}
 
-The folder being previewed, or `nil` if this preview is not for a folder.
+Folder being previewed, or `nil` if this preview is not for a folder.
 
 |      |                               |
 | ---- | ----------------------------- |
@@ -325,7 +325,7 @@ Whether the file is yanked.
 | In/Out | Type      |
 | ------ | --------- |
 | `self` | `Self`    |
-| Return | `boolean` |
+| Return | `integer` |
 
 ### `is_selected(self)` {#fs-file.is_selected}
 
@@ -338,11 +338,12 @@ Whether the file is selected.
 
 ### `found(self)` {#fs-file.found}
 
-File find status:
+When the file matches, returns:
 
-- `nil` if if the user not in [`find`](/docs/configuration/keymap#mgr.find) mode.
-- `nil` if current file is not related to the keyword entered by the user.
-- `integer, integer` if current file is one of the files found, where first is its index among the results and second is the total count of files found.
+1. File index among the [find results](../configuration/keymap.md#mgr.find).
+2. Total number of matches.
+
+Both values are `nil` if no find is active or the file does not match.
 
 | In/Out | Type                 |
 | ------ | -------------------- |
@@ -351,7 +352,7 @@ File find status:
 
 ## mgr::Tabs {#mgr-tabs}
 
-All of tabs.
+All tabs.
 
 ### `idx` {#mgr-tabs.idx}
 
@@ -442,26 +443,13 @@ Preview of the tab.
 
 ## tasks::Tasks {#tasks-tasks}
 
-### `progress` {#tasks-tasks.progress}
+### `summary` {#tasks-tasks.summary}
 
-Progress of all tasks:
+Task counts and overall progress.
 
-```lua
-{
-	-- Number of tasks
-	total = 0,
-	succ  = 0,
-	fail  = 0,
-
-	-- Workload of tasks
-	found     = 0,
-	processed = 0,
-}
-```
-
-|      |                                                                                        |
-| ---- | -------------------------------------------------------------------------------------- |
-| Type | `{ total: integer, succ: integer, fail: integer, found: integer, processed: integer }` |
+|      |                                                                           |
+| ---- | ------------------------------------------------------------------------- |
+| Type | `{ total: integer, success: integer, failed: integer, percent: number? }` |
 
 ## mgr::Yanked {#mgr-yanked}
 

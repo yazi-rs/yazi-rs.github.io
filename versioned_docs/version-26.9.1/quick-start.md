@@ -192,10 +192,10 @@ or Vim-like keys such as <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, <kbd>l</kbd>:
 
 | Key binding  | Alternate key | Action                                          |
 | ------------ | ------------- | ----------------------------------------------- |
-| <kbd>k</kbd> | <kbd>↑</kbd>  | Move the cursor up                              |
-| <kbd>j</kbd> | <kbd>↓</kbd>  | Move the cursor down                            |
+| <kbd>k</kbd> | <kbd>↑</kbd>  | Move cursor up                                  |
+| <kbd>j</kbd> | <kbd>↓</kbd>  | Move cursor down                                |
 | <kbd>l</kbd> | <kbd>→</kbd>  | Enter hovered directory                         |
-| <kbd>h</kbd> | <kbd>←</kbd>  | Leave the current directory and into its parent |
+| <kbd>h</kbd> | <kbd>←</kbd>  | Go to the parent directory                      |
 
 Further navigation actions can be found in the table below.
 
@@ -217,14 +217,14 @@ Further navigation actions can be found in the table below.
 
 To select files and directories, the following actions are available.
 
-| Key binding                    | Action                                     |
-| ------------------------------ | ------------------------------------------ |
-| <kbd>Space</kbd>               | Toggle selection of hovered file/directory |
-| <kbd>v</kbd>                   | Enter visual mode (selection mode)         |
-| <kbd>V</kbd>                   | Enter visual mode (unset mode)             |
-| <kbd>Ctrl</kbd> + <kbd>a</kbd> | Select all files                           |
-| <kbd>Ctrl</kbd> + <kbd>r</kbd> | Inverse selection of all files             |
-| <kbd>Esc</kbd>                 | Cancel selection                           |
+| Key binding                    | Action                             |
+| ------------------------------ | ---------------------------------- |
+| <kbd>Space</kbd>               | Toggle selection of hovered item   |
+| <kbd>v</kbd>                   | Enter visual mode (selection mode) |
+| <kbd>V</kbd>                   | Enter visual mode (unset mode)     |
+| <kbd>Ctrl</kbd> + <kbd>a</kbd> | Select all files                   |
+| <kbd>Ctrl</kbd> + <kbd>r</kbd> | Invert selection in this directory |
+| <kbd>Esc</kbd>                 | Cancel selection                   |
 
 ### File operations
 
@@ -236,27 +236,27 @@ To interact with selected files/directories use any of the actions below.
 | <kbd>O</kbd>                        | Open selected files interactively                                       |
 | <kbd>Enter</kbd>                    | Open selected files                                                     |
 | <kbd>Shift</kbd> + <kbd>Enter</kbd> | Open selected files interactively (some terminals don't support it yet) |
-| <kbd>Tab</kbd>                      | Show the file information                                               |
+| <kbd>Tab</kbd>                      | Show file information                                                   |
 | <kbd>y</kbd>                        | Yank selected files (copy)                                              |
 | <kbd>x</kbd>                        | Yank selected files (cut)                                               |
 | <kbd>p</kbd>                        | Paste yanked files                                                      |
 | <kbd>P</kbd>                        | Paste yanked files (overwrite if the destination exists)                |
-| <kbd>Y</kbd> or <kbd>X</kbd>        | Cancel the yank status                                                  |
+| <kbd>Y</kbd> or <kbd>X</kbd>        | Cancel yank status                                                      |
 | <kbd>d</kbd>                        | Trash selected files                                                    |
 | <kbd>D</kbd>                        | Permanently delete selected files                                       |
-| <kbd>a</kbd>                        | Create a file (ends with / for directories)                             |
+| <kbd>a</kbd>                        | Create file (ends with `/` for directories)                             |
 | <kbd>r</kbd>                        | Rename selected file(s)                                                 |
-| <kbd>.</kbd>                        | Toggle the visibility of hidden files                                   |
+| <kbd>.</kbd>                        | Toggle hidden file visibility                                           |
 
 Further file operation actions can be found in the table below.
 
-| Key binding                    | Action                                     |
-| ------------------------------ | ------------------------------------------ |
-| <kbd>;</kbd>                   | Run a shell command                        |
-| <kbd>:</kbd>                   | Run a shell command (block until finishes) |
-| <kbd>-</kbd>                   | Symlink the absolute path of yanked files  |
-| <kbd>\_</kbd>                  | Symlink the relative path of yanked files  |
-| <kbd>Ctrl</kbd> + <kbd>-</kbd> | Hardlink yanked files                      |
+| Key binding                    | Action                                    |
+| ------------------------------ | ----------------------------------------- |
+| <kbd>;</kbd>                   | Run shell command                         |
+| <kbd>:</kbd>                   | Run a shell command and wait for it to finish |
+| <kbd>-</kbd>                   | Symlink the absolute path of yanked files |
+| <kbd>\_</kbd>                  | Symlink the relative path of yanked files |
+| <kbd>Ctrl</kbd> + <kbd>-</kbd> | Hardlink yanked files                     |
 
 ### Copy paths
 
@@ -264,12 +264,12 @@ To copy paths, use any of the following actions below.
 
 _Observation: <kbd>c</kbd> ⇒ <kbd>d</kbd> indicates pressing the <kbd>c</kbd> key followed by pressing the <kbd>d</kbd> key._
 
-| Key binding                 | Action                              |
-| --------------------------- | ----------------------------------- |
-| <kbd>c</kbd> ⇒ <kbd>c</kbd> | Copy the file path                  |
-| <kbd>c</kbd> ⇒ <kbd>d</kbd> | Copy the directory path             |
-| <kbd>c</kbd> ⇒ <kbd>f</kbd> | Copy the filename                   |
-| <kbd>c</kbd> ⇒ <kbd>n</kbd> | Copy the filename without extension |
+| Key binding                 | Action                          |
+| --------------------------- | ------------------------------- |
+| <kbd>c</kbd> ⇒ <kbd>c</kbd> | Copy file path                  |
+| <kbd>c</kbd> ⇒ <kbd>d</kbd> | Copy directory path             |
+| <kbd>c</kbd> ⇒ <kbd>f</kbd> | Copy filename                   |
+| <kbd>c</kbd> ⇒ <kbd>n</kbd> | Copy filename without extension |
 
 ### Filter files
 
@@ -281,10 +281,10 @@ _Observation: <kbd>c</kbd> ⇒ <kbd>d</kbd> indicates pressing the <kbd>c</kbd> 
 
 | Key binding  | Action                   |
 | ------------ | ------------------------ |
-| <kbd>/</kbd> | Find next file           |
-| <kbd>?</kbd> | Find previous file       |
-| <kbd>n</kbd> | Go to the next found     |
-| <kbd>N</kbd> | Go to the previous found |
+| <kbd>/</kbd> | Start a forward find     |
+| <kbd>?</kbd> | Start a backward find    |
+| <kbd>n</kbd> | Go to the next match     |
+| <kbd>N</kbd> | Go to the previous match |
 
 ### Search files
 
@@ -292,7 +292,7 @@ _Observation: <kbd>c</kbd> ⇒ <kbd>d</kbd> indicates pressing the <kbd>c</kbd> 
 | ------------------------------ | ------------------------------------------------------------------------------ |
 | <kbd>s</kbd>                   | Search files by name using [fd](https://github.com/sharkdp/fd)                 |
 | <kbd>S</kbd>                   | Search files by content using [ripgrep](https://github.com/BurntSushi/ripgrep) |
-| <kbd>Ctrl</kbd> + <kbd>s</kbd> | Cancel the ongoing search                                                      |
+| <kbd>Ctrl</kbd> + <kbd>s</kbd> | Cancel ongoing search                                                          |
 
 ### Sorting
 
@@ -320,21 +320,21 @@ _Observation: <kbd>,</kbd> ⇒ <kbd>a</kbd> indicates pressing the <kbd>,</kbd> 
 
 | Key binding                                   | Action                             |
 | --------------------------------------------- | ---------------------------------- |
-| <kbd>t</kbd> ⇒ <kbd>t</kbd>                   | Create a new tab in CWD            |
+| <kbd>t</kbd> ⇒ <kbd>t</kbd>                   | Create new tab in CWD              |
 | <kbd>1</kbd>, <kbd>2</kbd>, ..., <kbd>9</kbd> | Switch to the N-th tab             |
 | <kbd>[</kbd>                                  | Switch to the previous tab         |
 | <kbd>]</kbd>                                  | Switch to the next tab             |
 | <kbd>\{</kbd>                                 | Swap current tab with previous tab |
 | <kbd>}</kbd>                                  | Swap current tab with next tab     |
-| <kbd>Ctrl</kbd> + <kbd>c</kbd>                | Close the current tab              |
+| <kbd>Ctrl</kbd> + <kbd>c</kbd>                | Close current tab                  |
 
 ### Task manager
 
 View running background tasks or failed tasks in the task manager.
 
-| Key binding                                   | Action                             |
-| --------------------------------------------- | ---------------------------------- |
-| <kbd>w</kbd>                                  | Open the task manager              |
+| Key binding  | Action            |
+| ------------ | ----------------- |
+| <kbd>w</kbd> | Open task manager |
 
 ## Flavors
 

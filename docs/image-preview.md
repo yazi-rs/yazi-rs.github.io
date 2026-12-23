@@ -125,7 +125,7 @@ Note that Überzug++ might display images in the wrong position; in that case, p
 The size of the image depends on two factors:
 
 1. The [max_width](/docs/configuration/yazi#preview.max_width) and [max_height](/docs/configuration/yazi#preview.max_height) config options, which need to be adjusted by the user as needed.
-2. The pixel size of the terminal.
+2. Terminal pixel size.
 
 Yazi will use the smaller of these two factors as the image preview size.
 
@@ -180,6 +180,6 @@ into it, press `Enter`, and to see if any image is shown, without exiting the Ü
 
 If the image shows properly when using Überzug++ independently, but not when used with Yazi, please create a bug report with:
 
-- The contents of your log file.
-- The contents of `/tmp/ueberzugpp-$USER.log`.
-- A GIF demonstration of the above steps.
+- Contents of your log file.
+- Contents of `/tmp/ueberzugpp-$USER.log`.
+- GIF showing these steps.

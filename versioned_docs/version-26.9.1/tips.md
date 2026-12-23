@@ -73,7 +73,7 @@ return {
 }
 ```
 
-Then bind it to the <kbd>t</kbd> key, in your `keymap.toml`:
+Bind it to <kbd>t</kbd> followed by <kbd>t</kbd> in `keymap.toml`:
 
 ```toml
 [[mgr.prepend_keymap]]
@@ -113,9 +113,9 @@ desc = "Switch or create tab 2"
 
 ## Folder-specific rules {#folder-rules}
 
-You can subscribe to directory change events through the [`cd` event provided by DDS](/docs/dds#cd), and then do any action you want, such as setting different sorting methods for specific directories.
+Use the `ind-sort` hook to set the sort order for specific directories.
 
-The following code demonstrates making the `Downloads` directory to sort by modification time, while others are sorted alphabetically. Save these lines as `~/.config/yazi/plugins/folder-rules.yazi/main.lua`:
+The following code demonstrates making the `Downloads` directory to sort by modification time, while others are sorted naturally. Save these lines as `~/.config/yazi/plugins/folder-rules.yazi/main.lua`:
 
 ```lua
 local function setup()

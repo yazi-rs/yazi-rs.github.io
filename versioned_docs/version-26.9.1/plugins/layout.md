@@ -9,7 +9,7 @@ Line, Text, Input, List, Bar, Border, and Gauge are renderable elements; others 
 
 ## Rect {#rect}
 
-A Rect is represented an area within the terminal by four attributes:
+A `Rect` represents an area in the terminal using four attributes:
 
 ```lua
 ui.Rect {
@@ -18,8 +18,6 @@ ui.Rect {
 	w = 20, -- width
 	h = 30, -- height
 }
-
-ui.Rect.default  -- Equal to `ui.Rect { x = 0, y = 0, w = 0, h = 0 }`
 ```
 
 You can get a pre-computed `Rect` through [`ui.Layout()`](#layout).
@@ -644,12 +642,12 @@ Set the wrap of the text.
 
 ### `max_width(self)` {#text.max_width}
 
-Calculate the maximum width of the text across all lines.
+Returns the greatest width among the lines.
 
-| In/Out | Type      |
-| ------ | --------- |
-| `self` | `Self`    |
-| Return | `integer` |
+| In/Out | Type       |
+| ------ | ---------- |
+| `self` | `Self`     |
+| Return | `integer?` |
 
 ### `style(self, style)` {#text.style}
 
@@ -765,7 +763,7 @@ Make a new layout.
 
 ## Constraint {#constraint}
 
-A constraint that defines the size of a layout element.
+Constraint that defines the size of a layout element.
 
 Constraints can be used to specify a fixed size, a percentage of the available space, a ratio of
 the available space, a minimum or maximum size or a fill proportional value for a layout
