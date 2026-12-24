@@ -115,20 +115,16 @@ desc = "Switch or create tab 2"
 
 Use the `ind-sort-dir` hook to set the sort order for specific directories.
 
-The following code demonstrates sorting the `Downloads` directory by modification time, while others sort naturally. Add these lines to your `init.lua`:
+The following code demonstrates sorting the `Downloads` directory by modification time. Add these lines to your `init.lua`:
 
 ```lua
 ps.sub("ind-sort-dir", function(opt)
 	if opt.url:ends_with("Downloads") then
 		opt.by, opt.reverse, opt.dir_first = "mtime", true, false
-	else
-		opt.by, opt.reverse, opt.dir_first = "natural", false, true
 	end
 	return opt
 end)
 ```
-
-Thanks to @tianze0926 for [sharing it](https://github.com/sxyazi/yazi/issues/623#issuecomment-2096270843).
 
 ## Folder-specific previewer and preloader {#folder-previewer}
 
